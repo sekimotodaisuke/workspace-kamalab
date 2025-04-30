@@ -1,0 +1,95 @@
+# Photonics 2025
+
+[IEEE Photonics Journal](https://ieeephotonics.org/publications/photonics-journal/)
+
+[](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4563994)
+
+- row by rowでできなら作りたい
+    
+    1200行，30fps
+    
+    10fps 露光時間0.041((1/(10*1200)*10^3)/2)
+    duty10%: 10fps-10.bmp
+    duty50%: 10fps-50.bmp
+    
+    10fps 露光時間0.020
+    30fpsでduty50%: 10fps.bmp
+    
+
+[回帰直線を用いた位置推定](回帰直線を用いた位置推定.md)
+
+[80cm先の1pixelあたりの撮影範囲 (0.1mm*0.1mm)](80cm先の1pixelあたりの撮影範囲.md)
+
+- 2025.01.17: 山里先生，木下先生に提出
+    
+    https://kashikoi.slack.com/archives/C0896462JBW/p1737103243992369
+    
+    ![スクリーンショット 2025-01-18 15.04.41.png](image1.png)
+    
+    [journal.pdf](journal.pdf)
+    
+    [20250118_Contribution](20250118_Contribution.md)
+    
+- 2025.02.03: Access投稿
+    
+    [access.pdf](access.pdf)
+    
+    [Final Review _ IEEE Author Portal.pdf](Final_Review_Access.pdf)
+    
+- 2025.02.21: Accessからreject連絡あり
+    
+    [20250221_IEEE Access - Decision on Manuscript ID Access-2025-05055.pdf](20250221_IEEE_Access_-_Decision_on_Manuscript_ID_Access-2025-05055.pdf)
+    
+- 2025.02.25 Discussion（Photonics Journalに投稿できるよう改良する）
+    
+    [2025.02.25 Discussion](20250225_Discussion.md)
+    
+    - 2025.02.25 Discussion山里，木下先生に相談
+        
+        ```
+        - 拡散光の角度を に固定するのは難しいため，回帰直線を用いた方法に変更する
+        - 実際に使える手法ではなく，あくまで基礎的（fundamental）な研究であることを序論で伝える．
+        - 山里，木下先生に構成を連絡し，意見を伺う
+        - 3.03(月)までに第1版を提出する
+        ```
+        
+        - 序論
+            - 本論文は基礎的な研究であること．実用的な応用ではない
+            - クロスフィルタを用いた従来研究（Hamagami et.al, [https://doi.org/10.1109/GCCE53005.2021.9621902](https://doi.org/10.1109/GCCE53005.2021.9621902)）との違いを述べる
+                - VLCに重きを置いた論文
+                - "位置推定できる"と述べただけで，評価は何もしていない．
+        - 理論（推定手法）
+            - 1フレーム目は拡散光の傾きを取得
+            - 2フレーム目以降は，各行で位置推定
+        
+        [Journalへの投稿について.pdf](Journalへの投稿について.pdf)
+        
+    
+    [修正案](修正案.md)
+    
+- 2025.03.03 先生に第1版提出
+    
+    聞くこと
+    
+    - 従来手法をCFなしで扱ってるが大丈夫か．
+        - 1章で濱上さんと自分の論文（もうすぐIEEE Xploreで公開されるため）を追加で入れた
+        - が，2, 4章の理論と結果の比較では，CFなしとの比較で行っている（前のものから変更していない）．
+        - +の場合と，CFなしでの位置推定は，同義であるため，今回はCFなしを従来手法として扱った．と明言する方が良いか
+    
+    メモ
+    
+    - 2章のエッジ検出のとき，s+1行以降も同様の検出を行うことを書いた方が良いのでは
+    - 直線mの式で，s+10を例に出したが，式ではs+kと表している．
+        - 以下の式のkに10を代入して行う．のように書いた方が良いのでは．
+    - iの変数定義確認．
+- 2025.03.10 Photonics Journalに提出
+    
+    [Final Review _ IEEE Author Portal.pdf](Final_Review_Photonics.pdf)
+    
+    [cover_letter.pdf](cover_letter.pdf)
+    
+    [photonics_DaisukeSEKIMOTO_250307.pdf](photonics_DaisukeSEKIMOTO_250307.pdf)
+    
+    Manuscript ID: PJ-015443-2025
+    
+    [Photonics Journal  Manuscript ID PJ0154432025.pdf](Photonics_Journal__Manuscript_ID_PJ0154432025.pdf)
