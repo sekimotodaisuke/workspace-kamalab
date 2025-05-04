@@ -7,7 +7,10 @@
 
 光源位置からCameraの傾きを求める（AoA）
 
-$$\mathrm{APA} = \tan^{-1} (\frac{x_\mathrm{LED}-x_\mathrm{center])}{f}$$
+$$
+\mathrm{AoA} = \tan^{-1} \frac{x_\mathrm{LED}-x_\mathrm{center}}{f}
+$$
+
 
 
 
