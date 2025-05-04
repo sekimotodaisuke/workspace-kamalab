@@ -18,6 +18,6 @@ $$
 
 LED: https://akizukidenshi.com/catalog/g/g108956/
 
-抵抗: $10\,\Omega$
+抵抗: $10\,\mathrm{\Omega}$
 
-5V, $10\,\Omega$より，500mAの電流が流れる，（定格）
+5V, $10\,\mathrm{\Omega}$より，500mAの電流が流れる，（定格）
