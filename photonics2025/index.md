@@ -2,7 +2,11 @@
 
 [IEEE Photonics Journal](https://ieeephotonics.org/publications/photonics-journal/)
 
-[](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4563994)
+[IEEE Xplore_Photonics Journal](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4563994)
+
+[IEEE Author Portal](https://ieee.atyponrex.com/submission/dashboard)
+
+[Photonics Portal](https://mc.manuscriptcentral.com/pj-ieee)
 
 - row by rowでできなら作りたい
     
