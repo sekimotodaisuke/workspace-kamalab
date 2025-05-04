@@ -5,6 +5,14 @@
 
 ---
 
+光源位置からCameraの傾きを求める（AoA）
+
+$$\mathrm{APA} = \tan^{-1} (\frac{x_\mathrm{LED}-x_\mathrm{center])}{f}$$
+
+
+
+---
+
 LED: https://akizukidenshi.com/catalog/g/g108956/
 
 抵抗: $10\,\Omega$
