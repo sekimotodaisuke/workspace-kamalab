@@ -5,11 +5,11 @@
 Relative Position Estimation Using Cross Filter for Rolling-Shutter Cameras
 
 
-[Photonics 2025](photonics2025)
+[Photonics 2025](photonics2025/index.md)
 
 
-[CS研2025](cs2025)
+[CS研2025](cs2025/index.md)
 
 
-[修士論文ネタ](master_idea)
+[修士論文ネタ](master_idea/index.md)
 

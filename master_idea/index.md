@@ -2,45 +2,45 @@
 
 ### Discussion history
 
-[2025.05.09(Fri)_](D_hist/20250509)
+[2025.05.09(Fri)_](D_hist/20250509/index.md)
 
-[2025.04.28(Mon)_CFを用いた空間変調](D_hist/20250428)
+[2025.04.28(Mon)_CFを用いた空間変調](D_hist/20250428/index.md)
 
-[2025.04.25(Fri)_](D_hist/20250425)
+[2025.04.25(Fri)_](D_hist/20250425/index.md)
 
-[2025.04.24(Thu)_CFを用いた暗号化](D_hist/20250424)
+[2025.04.24(Thu)_CFを用いた暗号化](D_hist/20250424/index.md)
 
-[2025.04.21(Mon)_CFで干渉する場所に情報を持たせる](D_hist/20250421)
+[2025.04.21(Mon)_CFで干渉する場所に情報を持たせる](D_hist/20250421/index.md)
 
-[2025.04.17(Thu)_ネタなし](D_hist/20250417)
+[2025.04.17(Thu)_ネタなし](D_hist/20250417/index.md)
 
-[2025.04.14(Mon)_クロスフィルタを用いた通信のネタ](D_hist/20250414)
+[2025.04.14(Mon)_クロスフィルタを用いた通信のネタ](D_hist/20250414/index.md)
 
-[2025.04.11(Fri)_天井反射の研究からネタを出したい](D_hist/20250411)
+[2025.04.11(Fri)_天井反射の研究からネタを出したい](D_hist/20250411/index.md)
 
 ---
 
 ### 日本語訳
 
-[VLCにおける2*2LEDアレイを用いた空間変調した空間時間符号](trans/7032784)
+[VLCにおける2*2LEDアレイを用いた空間変調した空間時間符号](trans/7032784/index.md)
 
-[屋内VLCにおける位置情報フィードバックを用いた量子化CLI取得](trans/10954973)
+[屋内VLCにおける位置情報フィードバックを用いた量子化CLI取得](trans/10954973/index.md)
 
-[アンダーサンプリング変調と空間変調を用いたVLC](trans/S0030401822002887)
+[アンダーサンプリング変調と空間変調を用いたVLC](trans/S0030401822002887/index.md)
 
-[LEDアレイを用いたハイブリット屋内測位システム](trans/10886945)
+[LEDアレイを用いたハイブリット屋内測位システム](trans/10886945/index.md)
 
-[クロスフィルタを用いたVLC](trans/9621902)
+[クロスフィルタを用いたVLC](trans/9621902/index.md)
 
-[拡散フィルタを用いたVLP](trans/10332543)
+[拡散フィルタを用いたVLP](trans/10332543/index.md)
 
-[天井輝度勾配を用いたVLP](trans/10503176)
+[天井輝度勾配を用いたVLP](trans/10503176/index.md)
 
-[天井反射のモデル化とそれを用いたVLP](trans/10786183)
+[天井反射のモデル化とそれを用いたVLP](trans/10786183/index.md)
 
-[床面の反射光を用いたドローンの3D-VLP](trans/10664003)
+[床面の反射光を用いたドローンの3D-VLP](trans/10664003/index.md)
 
-[ボケを用いた3D-VLP](trans/8756233)
+[ボケを用いた3D-VLP](trans/8756233/index.md)
 
 [An Optical Spatial Localization Algorithm Using Single Temporal
-Difference Image Sensor](trans/8643787)
+Difference Image Sensor](trans/8643787/index.md)
