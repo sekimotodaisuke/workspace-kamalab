@@ -1,6 +1,6 @@
 # 2025.04.28(Mon)_CFを用いた空間変調
 
-![[kamalab/master_idea/D_hist/20250428/slide.pdf]]
+![[slide.pdf]]
 ---
 
 交差点を使ってまで通信をする意味がわからない．
