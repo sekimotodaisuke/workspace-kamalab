@@ -11,7 +11,7 @@ $$
 \mathrm{AoA} = \tan^{-1} \frac{x_\mathrm{LED}-x_\mathrm{center}}{f}
 $$
 
-
+a
 
 
 ---
