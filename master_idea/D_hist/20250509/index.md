@@ -13,3 +13,8 @@
 	- https://ieeexplore.ieee.org/document/7210142/
 	- https://ieeexplore.ieee.org/document/7794763/
 	- https://ieeexplore.ieee.org/document/7249124/
+
+日本語訳
+- [校正伝搬モデルに基づく可視光測位](../../trans/8586913/index.md)
+- [可視光測位の自動校正に向けて](../../trans/8911756/index.md)
+- [イメージセンサ型可視光通信における空間時間符号のレイヤー伝送](../../trans/7210142/index.md)
