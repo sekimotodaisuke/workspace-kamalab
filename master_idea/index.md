@@ -2,7 +2,7 @@
 
 ### Discussion history
 
-[2025.05.09(Fri)_](D_hist/20250509/index.md)
+[2025.05.15(Thu)_](D_hist/20250515/index.md)
 
 [2025.04.28(Mon)_CFを用いた空間変調](D_hist/20250428/index.md)
 
