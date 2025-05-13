@@ -4,14 +4,18 @@ LED2つ使用
 
 
 - LED座標2点$x_\mathrm{LED1}, y_\mathrm{LED2}$，干渉点座標2点$(u_1, v_1), (u_2, v_2)$を用いて暗号化
+	- 送信機側で，IS上のLED座標を推定する
+			LEDのカメラ座標を$(X_\mathrm{LED}, Y_\mathrm{LED}, Z_\mathrm{LED})$としたとき，LEDの画像座標は
+				$(x_\mathrm{LED},y_\mathrm{LED}) = \dfrac{u-c_x}{f_x z_c}, \dfrac{v-c_y}{f_y z_c}$
+			である．（ここで，$f_x, f_y$は焦点距離(pixel単位)$c_x, c_y$は主点）
+			![[image2camera3-1.jpg.webp]]
 
-LEDのカメラ座標を$(X_\mathrm{LED}, Y_\mathrm{LED}, Z_\mathrm{LED})$としたとき，LEDの画像座標は
-	$(x_\mathrm{LED},y_\mathrm{LED}) = \dfrac{u-c_x}{f_x z_c}, \dfrac{v-c_y}{f_y z_c}$
-である．（ここで，$f_x, f_y$は焦点距離(pixel単位)$c_x, c_y$は主点）
+### 背景
+- VLCの特徴である空間的な制御を，利用した暗号方式が必要．
+	- 鍵を空間的な位置情報とすることで，鍵の伝送や認証が低遅延・効率良くなる．
+- 
 
-![[image2camera3-1.jpg.webp]]
-
-### 利用場面
+### 応用場面
 - 交通やロボットの制御
 	- 特定の位置，方向にいる受信機に対してのみ通信を行う
 - 美術館の展示品案内
