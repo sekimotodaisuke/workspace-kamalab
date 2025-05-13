@@ -13,7 +13,10 @@ LED2つ使用
 ### 背景
 - VLCの特徴である空間的な制御を，利用した暗号方式が必要．
 	- 鍵を空間的な位置情報とすることで，鍵の伝送や認証が低遅延・効率良くなる．
-- 
+- クロスフィルタ
+	- 光を拡散させるフィルタ，カメラに取り付ける
+	- 十字方向に取り付け，SNR / 通信距離 / データレート向上[^1]
+	- 斜め方向に取り付け，フレーム各行で位置推定できるように[^2]
 
 ### 応用場面
 - 交通やロボットの制御
@@ -29,3 +32,8 @@ LED2つ使用
 
 - 受信機の位置を知るだけで，IS上のLED・干渉点座標が分かってしまう．
 	- CFの取付角度を受信機によって変える？ ← 結局知られたら
+
+[^1]: R. Hamagami, T. Ebihara, N. Wakatsuki, Y. Maeda and K. Mizutani, "Rolling-Shutter Sensor-Based Visible Light Communication with Cross-Screen Filter: Communication and Positioning System Using a Commercial Camera," 2021 IEEE GCCE, pp. 386–390, Kyoto, Japan, 2021. 
+	
+
+[^2]: D. Sekimoto, K. Kamakura, M. Kinoshita and T. Yamazato, "Relative Position Estimation Using Cross Filter for Rolling-Shutter Cameras," IEEE GLOBECOM, Cape Town, South Africa, pp. 2299–2304, 2024. 
