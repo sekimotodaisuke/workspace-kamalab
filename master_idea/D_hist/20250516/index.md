@@ -14,7 +14,12 @@
 	- https://ieeexplore.ieee.org/document/7794763/
 	- https://ieeexplore.ieee.org/document/7249124/
 - セキュリティの論文見てみる
-	- 
+	- https://ieeexplore.ieee.org/document/5976215
+	- https://ieeexplore.ieee.org/document/10211219
+	- https://ieeexplore.ieee.org/document/7521992
+	- https://ieeexplore.ieee.org/document/4697498
+	- https://ieeexplore.ieee.org/document/7111233 
+	- https://ieeexplore.ieee.org/document/7030715
 
 日本語訳
 - [校正伝搬モデルに基づく可視光測位](../../trans/8586913/index.md)
