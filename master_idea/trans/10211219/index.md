@@ -1,6 +1,8 @@
 # マルチメディアデータを保護するためのチェーン型およびハイブリッド型トポロジーベースの無線モバイルネットワークにおけるローカライゼーション情報に基づく秘密鍵生成
 **Localization Information based Secret Key Generation in Chain and Hybrid Topology based Wireless Mobile Network to secure Multimedia Data**
-[[https://ieeexplore.ieee.org/document/1021121]]
+https://ieeexplore.ieee.org/document/10211219
+
+[[10211219.pdf]]
 
 0. 概要
 

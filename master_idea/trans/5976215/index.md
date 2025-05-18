@@ -3,6 +3,8 @@ A Secure and Location Assurance Protocol for Location-Aware Services in VANETs
 
 https://ieeexplore.ieee.org/document/5976215
 
+[[5976215.pdf]]
+
 0. 概要
 
 	本論文において，我々は，車両アドホックネットワーク（VANETs: Vehicular Ad Hoc Networks）上の位置情報対応サービスにおいて，車両の認証を保証し，違法な位置追跡を回避するための安全かつ位置保証プロトコルを提案する．加えて，提案されたプロトコルは，応答者の位置プライバシを侵害することなく，メッセージ検証者が，位置情報対応の情報が対象位置領域を実際に通過した車両から応答されたものであるという確信を持つことを可能にする．我々のセキュリティ目標を達成するために，我々は，プライバシ保護型認証のために仮名を使用し，階層型識別子ベース署名方式（HIBS: Hierarchical Identity-Based Signature scheme）を導入する．我々はまた，提案されたプロトコルの性能評価を行う．
