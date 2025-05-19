@@ -2,6 +2,8 @@
 
 ### Discussion history
 
+[2025.05.23(Fri)_](D_hist/20250523/index.md)
+
 [2025.05.19(Mon)_CFを用いた暗号化](D_hist/20250519/index.md)
 
 [2025.04.28(Mon)_CFを用いた空間変調](D_hist/20250428/index.md)
