@@ -28,8 +28,11 @@
 
 ## クロス，拡散フィルタを用いたVLCP
 
-[クロスフィルタ](9621902.pdf)
-[拡散フィルタ](10332543.pdf)
+[Rolling-Shutter Sensor-Based Visible Light Communication with Cross-Screen Filter: Communication and Positioning System Using a Commercial Camera](https://ieeexplore.ieee.org/document/9621902)
+[9621902.pdf](9621902.pdf)
+
+[Study on a Visible Light Communication and Positioning System Utilizing an Optical Diffusion Filter and Rolling Shutter Sensor](https://ieeexplore.ieee.org/document/10332543)
+[10332543.pdf](10332543.pdf)
 
 ---
 
