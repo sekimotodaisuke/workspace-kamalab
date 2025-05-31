@@ -2,6 +2,8 @@
 
 ## Discussion history
 
+[2025.06.00()\_](D_hist/20250600/index.md)
+
 [2025.05.30(Fri)\_複数LEDにおけるCFを用いた通信](D_hist/20250530/index.md)
 
 [2025.05.26(Mon)\_基準LEDを用いたCFによる測位](D_hist/20250526/index.md)
