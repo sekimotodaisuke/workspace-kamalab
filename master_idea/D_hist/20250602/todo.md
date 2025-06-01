@@ -12,6 +12,11 @@ kanban-plugin: board
 	[ 8422628](https://ieeexplore.ieee.org/document/8422628)
 - [ ] 論文翻訳
 	[7511688](https://ieeexplore.ieee.org/document/7511688)
+- [ ] 論文翻訳
+	[10701011](https://ieeexplore.ieee.org/document/10701011/)
+- [ ] 論文翻訳
+	[10457033](https://ieeexplore.ieee.org/document/10457033)
+	(Tutorial)
 
 
 ## In Progress
