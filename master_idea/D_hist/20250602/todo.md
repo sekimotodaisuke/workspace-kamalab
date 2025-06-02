@@ -8,6 +8,8 @@ kanban-plugin: board
 
 - [ ] 論文翻訳
 	[9925550](https://ieeexplore.ieee.org/document/9925550)
+	
+	[index](../../trans/9925550/index.md)
 - [ ] 論文翻訳
 	[ 8422628](https://ieeexplore.ieee.org/document/8422628)
 - [ ] 論文翻訳
