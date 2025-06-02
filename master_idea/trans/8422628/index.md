@@ -11,3 +11,4 @@ https://ieeexplore.ieee.org/document/8422628
 0. 概要
 
 VLCとVLPにおいて，光源受信機間の通信路利得の推定は必要である．
+RFシステムの通信路推定団機において一般にTDMAが用いられ，VLCとVLPシステムには
