@@ -6,15 +6,10 @@ kanban-plugin: board
 
 ## To do
 
-- [ ] 論文翻訳
-	[10457033](https://ieeexplore.ieee.org/document/10457033)
-	(Tutorial)
 
 
 ## In Progress
 
-- [ ] 論文翻訳
-	[10701011](https://ieeexplore.ieee.org/document/10701011/)
 
 
 ## Done
@@ -31,6 +26,13 @@ kanban-plugin: board
 	[7511688](https://ieeexplore.ieee.org/document/7511688)
 	
 	[index](../../trans/7511688/index.md)
+- [ ] 論文翻訳
+	[10701011](https://ieeexplore.ieee.org/document/10701011/)
+	
+	[index](../../trans/10701011/index.md)
+- [ ] 論文翻訳
+	[10457033](https://ieeexplore.ieee.org/document/10457033)
+	(Tutorial)
 
 
 
