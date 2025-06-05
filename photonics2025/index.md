@@ -97,3 +97,10 @@
     Manuscript ID: PJ-015443-2025
     
     [Photonics Journal  Manuscript ID PJ0154432025.pdf](Photonics_Journal__Manuscript_ID_PJ0154432025.pdf)
+
+
+> [!todo] 査読催促する
+> 論文の査読に3ヶ月ルールがある
+> 投稿したのが03.10
+> 06.09(金)に催促メールを送る
+> - 刺激しないように確認程度の内容で
