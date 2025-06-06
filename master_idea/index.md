@@ -2,7 +2,7 @@
 
 ## Discussion history
 
-[2025.06.00()\_](D_hist/20250602/index.md)
+[2025.06.09(Mon)\_](D_hist/20250609/index.md)
 
 [2025.05.30(Fri)\_複数LEDにおけるCFを用いた通信](D_hist/20250530/index.md)
 
