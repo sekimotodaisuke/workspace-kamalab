@@ -16,14 +16,18 @@ kanban-plugin: board
 	[10421277](https://ieeexplore.ieee.org/document/10421277/)
 - [ ] 論文翻訳
 	[9838501](https://ieeexplore.ieee.org/document/9838501)
-- [ ] 論文翻訳
-	[10309944](https://ieeexplore.ieee.org/document/10309944)
 
 
 ## In Progress
 
 - [ ] 論文翻訳
 	[10465130](https://ieeexplore.ieee.org/document/10465130)
+	
+	[index](../../trans/10465130/index.md)
+- [ ] 論文翻訳
+	[10309944](https://ieeexplore.ieee.org/document/10309944)
+	
+	[index](../../trans/10309944/index.md)
 
 
 ## Done
