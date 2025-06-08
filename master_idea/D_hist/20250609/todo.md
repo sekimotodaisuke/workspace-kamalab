@@ -24,6 +24,8 @@ kanban-plugin: board
 	[index](../../trans/10465130/index.md)
 - [ ] 論文翻訳
 	[9838501](https://ieeexplore.ieee.org/document/9838501)
+	
+	[index](../../trans/9838501/index.md)
 
 
 ## Done

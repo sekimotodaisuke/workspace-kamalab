@@ -40,7 +40,11 @@
 
 ## 日本語訳
 
-[index](trans/10901634/index.md#VLCにおけるShadowingを減らすためのカーブミラー使用)
+[可視光測位システムにおけるChiralityに基づく偽光源識別](trans/10465130/index.md#可視光測位システムにおけるChiralityに基づく偽光源識別)
+
+[鏡面反射に基づく複数対象動屋内測位手法](trans/10309944/index.md#鏡面反射に基づく複数対象動屋内測位手法)
+
+[VLCにおけるShadowingを減らすためのカーブミラー使用](trans/10901634/index.md#VLCにおけるShadowingを減らすためのカーブミラー使用)
 
 [太陽電池受信機を用いたID測位とRF搬送波割当技術に基づく可視光測位と照明](trans/7511688/index.md)
 
