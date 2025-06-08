@@ -14,8 +14,6 @@ kanban-plugin: board
 	[10623005](https://ieeexplore.ieee.org/document/10623005)
 - [ ] 論文翻訳
 	[10421277](https://ieeexplore.ieee.org/document/10421277/)
-- [ ] 論文翻訳
-	[9838501](https://ieeexplore.ieee.org/document/9838501)
 
 
 ## In Progress
@@ -25,13 +23,15 @@ kanban-plugin: board
 	
 	[index](../../trans/10465130/index.md)
 - [ ] 論文翻訳
-	[10309944](https://ieeexplore.ieee.org/document/10309944)
-	
-	[index](../../trans/10309944/index.md)
+	[9838501](https://ieeexplore.ieee.org/document/9838501)
 
 
 ## Done
 
+- [ ] 論文翻訳
+	[10309944](https://ieeexplore.ieee.org/document/10309944)
+	
+	[index](../../trans/10309944/index.md)
 - [ ] 論文翻訳
 	[ 8422628](https://ieeexplore.ieee.org/document/8422628)
 	
