@@ -6,6 +6,9 @@ kanban-plugin: board
 
 ## To do
 
+- [ ] 論文翻訳: [10436718](https://ieeexplore.ieee.org/document/10436718)
+	
+	[10436718](../../trans/10436718/10436718.md)
 
 
 ## In Progress
