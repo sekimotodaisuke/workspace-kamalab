@@ -15,5 +15,5 @@ Relative Position Estimation Using Cross Filter for Rolling-Shutter Cameras
 
 
 
-- Minecraft
-	- mserv.f5.si:5250
+> [!NOTE]- Minecraft
+> mserv.f5.si:5250
