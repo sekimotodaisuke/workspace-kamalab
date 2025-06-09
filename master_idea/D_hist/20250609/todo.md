@@ -17,38 +17,38 @@ kanban-plugin: board
 - [ ] 論文翻訳
 	[9838501](https://ieeexplore.ieee.org/document/9838501)
 	
-	[index](../../trans/9838501/index.md)
+	[9838501](../../trans/9838501/9838501.md)
 - [ ] 論文翻訳
 	[10465130](https://ieeexplore.ieee.org/document/10465130)
 	
-	[index](../../trans/10465130/index.md)
+	[10465130](../../trans/10465130/10465130.md)
 - [ ] 論文翻訳
 	[10309944](https://ieeexplore.ieee.org/document/10309944)
 	
-	[index](../../trans/10309944/index.md)
+	[10309944](../../trans/10309944/10309944.md)
 - [ ] 論文翻訳
 	[ 8422628](https://ieeexplore.ieee.org/document/8422628)
 	
-	[index](../../trans/8422628/index.md)
+	[8422628](../../trans/8422628/8422628.md)
 - [ ] 論文翻訳
 	[9925550](https://ieeexplore.ieee.org/document/9925550)
 	
-	[index](../../trans/9925550/index.md)
+	[9925550](../../trans/9925550/9925550.md)
 - [ ] 論文翻訳
 	[7511688](https://ieeexplore.ieee.org/document/7511688)
 	
-	[index](../../trans/7511688/index.md)
+	[7511688](../../trans/7511688/7511688.md)
 - [ ] 論文翻訳
 	[10701011](https://ieeexplore.ieee.org/document/10701011/)
 	
-	[index](../../trans/10701011/index.md)
+	[10701011](../../trans/10701011/10701011.md)
 - [ ] 論文翻訳
 	[10457033](https://ieeexplore.ieee.org/document/10457033)
 	(Tutorial)
 - [ ] 論文翻訳
 	[10901634](https://ieeexplore.ieee.org/document/10901634)
 	
-	[index](../../trans/10901634/index.md)
+	[10901634](../../trans/10901634/10901634.md)
 
 
 
