@@ -4,6 +4,7 @@
 
 Relative Position Estimation Using Cross Filter for Rolling-Shutter Cameras
 
+[IEEE Xplore globecom](https://ieeexplore.ieee.org/document/10900951)
 
 [Photonics 2025](photonics2025/photonics2025-index.md)
 
