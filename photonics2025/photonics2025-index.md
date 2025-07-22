@@ -103,9 +103,12 @@
   
   [mail_20250609.pdf](mail_20250609.pdf)
 
+- [2025.07.23(Wed)\_査読状況確認メール](20250723.md#2025.07.23(Wed)%20_査読状況確認メール)
+
 
 ### Photonics Portal上のステータス
 - 2025.06.13(Fri): Awaiting Reviewer Select
 - 2025.06.15(Mon): Awaiting Reviewer Response
 - 2025.06.20(Fri): Under Review
 - 2025.07.02(Wed): UnderReview
+- 2025.07.23(Wed): UnderReview
