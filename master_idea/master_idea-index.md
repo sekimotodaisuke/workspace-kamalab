@@ -94,3 +94,4 @@
 - Eventカメラ
 	- [\[2505.17582\] Distance Estimation in Outdoor Driving Environments Using Phase-only Correlation Method with Event Cameras](https://arxiv.org/abs/2505.17582)
 	- [\[2503.11226\] Non Line-of-Sight Optical Wireless Communication using Neuromorphic Cameras](https://arxiv.org/abs/2503.11226)
+- [逆二乗の法則](逆二乗の法則.md)
