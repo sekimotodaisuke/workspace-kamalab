@@ -46,8 +46,7 @@
     [20250221_IEEE Access - Decision on Manuscript ID Access-2025-05055.pdf](20250221_IEEE_Access_-_Decision_on_Manuscript_ID_Access-2025-05055.pdf)
     
 - 2025.02.25 Discussion（Photonics Journalに投稿できるよう改良する）
-    
-    [2025.02.25 Discussion](20250225_Discussion.md)
+- [2025.02.25 Discussion](20250225_Discussion.md)
     
     - 2025.02.25 Discussion山里，木下先生に相談
         
@@ -69,12 +68,9 @@
         
         [Journalへの投稿について.pdf](Journalへの投稿について.pdf)
         
-    
-    [修正案](修正案.md)
-    
+        [修正案](修正案.md)
 - 2025.03.03 先生に第1版提出
-    
-    聞くこと
+  聞くこと
     
     - 従来手法をCFなしで扱ってるが大丈夫か．
         - 1章で濱上さんと自分の論文（もうすぐIEEE Xploreで公開されるため）を追加で入れた
@@ -88,25 +84,21 @@
         - 以下の式のkに10を代入して行う．のように書いた方が良いのでは．
     - iの変数定義確認．
 - 2025.03.10 Photonics Journalに提出
-    
-    [Final Review _ IEEE Author Portal.pdf](Final_Review_Photonics.pdf)
-    
-    [cover_letter.pdf](cover_letter.pdf)
-    
-    [photonics_DaisukeSEKIMOTO_250307.pdf](photonics_DaisukeSEKIMOTO_250307.pdf)
-    
-    Manuscript ID: PJ-015443-2025
-    
-    [Photonics Journal  Manuscript ID PJ0154432025.pdf](Photonics_Journal__Manuscript_ID_PJ0154432025.pdf)
+	- [Final Review _ IEEE Author Portal.pdf](Final_Review_Photonics.pdf)
+	- [cover_letter.pdf](cover_letter.pdf)
+	- [photonics_DaisukeSEKIMOTO_250307.pdf](photonics_DaisukeSEKIMOTO_250307.pdf)
+	- Manuscript ID: PJ-015443-2025
+	- [Photonics Journal  Manuscript ID PJ0154432025.pdf](Photonics_Journal__Manuscript_ID_PJ0154432025.pdf)
 
 - [2025.06.09 査読状況確認メール](20250609.md)
-  
-  [mail_20250609.pdf](mail_20250609.pdf)
+	- [mail_20250609.pdf](mail_20250609.pdf)
 
 - [2025.07.23(Wed)\_査読状況確認メール](20250723.md#2025.07.23(Wed)%20_査読状況確認メール)
-  
-  [mail_20250724](mail_20250724.pdf)
-  
+	- [mail_20250724](mail_20250724.pdf)
+	  
+- [2025.08.25(Mon)\_採択通知](20250825.md#2025.08.25(Mon)%20_採択通知)
+	- [mail_20250825](mail_20250825.pdf)
+	- 
 
 ### Photonics Portal上のステータス
 - 2025.06.13(Fri): Awaiting Reviewer Select
@@ -117,3 +109,4 @@
 - 2025.08.05(Tue): UnderReview
 - 2025.08.15(Fri): UnderReview
 - 2025.08.25(Mon): Awaiting EIC Decision
+- 2025.08.25(Mon): Accept with Mandatory Minor Revisions (24-Aug-2025) / a revision has been started
