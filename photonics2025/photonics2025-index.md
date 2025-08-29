@@ -26,8 +26,7 @@
 [80cm先の1pixelあたりの撮影範囲 (0.1mm*0.1mm)](80cm先の1pixelあたりの撮影範囲.md)
 
 - 2025.01.17: 山里先生，木下先生に提出
-    
-    https://kashikoi.slack.com/archives/C0896462JBW/p1737103243992369
+	- https://kashikoi.slack.com/archives/C0896462JBW/p1737103243992369
     
     ![スクリーンショット 2025-01-18 15.04.41.png](image1.png)
     
@@ -36,17 +35,14 @@
     [20250118_Contribution](20250118_Contribution.md)
     
 - 2025.02.03: Access投稿
-    
-    [access.pdf](access.pdf)
-    
-    [Final Review _ IEEE Author Portal.pdf](Final_Review_Access.pdf)
+    - [access.pdf](access.pdf)
+    - [Final Review _ IEEE Author Portal.pdf](Final_Review_Access.pdf)
     
 - 2025.02.21: Accessからreject連絡あり
     
-    [20250221_IEEE Access - Decision on Manuscript ID Access-2025-05055.pdf](20250221_IEEE_Access_-_Decision_on_Manuscript_ID_Access-2025-05055.pdf)
+    - [20250221_IEEE Access - Decision on Manuscript ID Access-2025-05055.pdf](20250221_IEEE_Access_-_Decision_on_Manuscript_ID_Access-2025-05055.pdf)
     
-- 2025.02.25 Discussion（Photonics Journalに投稿できるよう改良する）
-- [2025.02.25 Discussion](20250225_Discussion.md)
+- [2025.02.25 Discussion](20250225_Discussion.md)（Photonics Journalに投稿できるよう改良する）
     
     - 2025.02.25 Discussion山里，木下先生に相談
         
@@ -70,19 +66,19 @@
         
         [修正案](修正案.md)
 - 2025.03.03 先生に第1版提出
-  聞くこと
+   - 聞くこと
     
-    - 従来手法をCFなしで扱ってるが大丈夫か．
+	    - 従来手法をCFなしで扱ってるが大丈夫か．
         - 1章で濱上さんと自分の論文（もうすぐIEEE Xploreで公開されるため）を追加で入れた
         - が，2, 4章の理論と結果の比較では，CFなしとの比較で行っている（前のものから変更していない）．
         - +の場合と，CFなしでの位置推定は，同義であるため，今回はCFなしを従来手法として扱った．と明言する方が良いか
     
-    メモ
+    - メモ
     
-    - 2章のエッジ検出のとき，s+1行以降も同様の検出を行うことを書いた方が良いのでは
-    - 直線mの式で，s+10を例に出したが，式ではs+kと表している．
-        - 以下の式のkに10を代入して行う．のように書いた方が良いのでは．
-    - iの変数定義確認．
+	    - 2章のエッジ検出のとき，s+1行以降も同様の検出を行うことを書いた方が良いのでは
+	    - 直線mの式で，s+10を例に出したが，式ではs+kと表している．
+	        - 以下の式のkに10を代入して行う．のように書いた方が良いのでは．
+	    - iの変数定義確認．
 - 2025.03.10 Photonics Journalに提出
 	- [Final Review _ IEEE Author Portal.pdf](Final_Review_Photonics.pdf)
 	- [cover_letter.pdf](cover_letter.pdf)
@@ -98,7 +94,6 @@
 	  
 - [2025.08.25(Mon)\_採択通知](20250825.md#2025.08.25(Mon)%20_採択通知)
 	- [mail_20250825](mail_20250825.pdf)
-	- 
 
 ### Photonics Portal上のステータス
 - 2025.06.13(Fri): Awaiting Reviewer Select
