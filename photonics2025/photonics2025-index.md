@@ -28,19 +28,19 @@
 - 2025.01.17: 山里先生，木下先生に提出
 	- https://kashikoi.slack.com/archives/C0896462JBW/p1737103243992369
     
-    ![スクリーンショット 2025-01-18 15.04.41.png](image1.png)
+    ![スクリーンショット 2025-01-18 15.04.41.png](20250117/image1.png)
     
-    [journal.pdf](journal.pdf)
+    [journal.pdf](20250117/journal.pdf)
     
-    [20250118_Contribution](20250118_Contribution.md)
+    [20250118_Contribution](20250117/20250118_Contribution.md)
     
 - 2025.02.03: Access投稿
-    - [access.pdf](access.pdf)
-    - [Final Review _ IEEE Author Portal.pdf](Final_Review_Access.pdf)
+    - [access.pdf](20250203/access.pdf)
+    - [Final Review _ IEEE Author Portal.pdf](20250203/Final_Review_Access.pdf)
     
 - 2025.02.21: Accessからreject連絡あり
     
-    - [20250221_IEEE Access - Decision on Manuscript ID Access-2025-05055.pdf](20250221_IEEE_Access_-_Decision_on_Manuscript_ID_Access-2025-05055.pdf)
+    - [20250221_IEEE Access - Decision on Manuscript ID Access-2025-05055.pdf](20250221/20250221_IEEE_Access_-_Decision_on_Manuscript_ID_Access-2025-05055.pdf)
     
 - [2025.02.25 Discussion](20250225_Discussion.md)（Photonics Journalに投稿できるよう改良する）
     
@@ -62,7 +62,7 @@
             - 1フレーム目は拡散光の傾きを取得
             - 2フレーム目以降は，各行で位置推定
         
-        [Journalへの投稿について.pdf](Journalへの投稿について.pdf)
+        [Journalへの投稿について.pdf](mail/Journalへの投稿について.pdf)
         
         [修正案](修正案.md)
 - 2025.03.03 先生に第1版提出
@@ -80,20 +80,29 @@
 	        - 以下の式のkに10を代入して行う．のように書いた方が良いのでは．
 	    - iの変数定義確認．
 - 2025.03.10 Photonics Journalに提出
-	- [Final Review _ IEEE Author Portal.pdf](Final_Review_Photonics.pdf)
-	- [cover_letter.pdf](cover_letter.pdf)
-	- [photonics_DaisukeSEKIMOTO_250307.pdf](photonics_DaisukeSEKIMOTO_250307.pdf)
+	- [Final Review _ IEEE Author Portal.pdf](20250310/Final_Review_Photonics.pdf)
+	- [cover_letter.pdf](20250310/cover_letter.pdf)
+	- [photonics_DaisukeSEKIMOTO_250307.pdf](20250310/photonics_DaisukeSEKIMOTO_250307.pdf)
 	- Manuscript ID: PJ-015443-2025
-	- [Photonics Journal  Manuscript ID PJ0154432025.pdf](Photonics_Journal__Manuscript_ID_PJ0154432025.pdf)
+	- [Photonics Journal  Manuscript ID PJ0154432025.pdf](20250310/Photonics_Journal__Manuscript_ID_PJ0154432025.pdf)
 
 - [2025.06.09 査読状況確認メール](20250609.md)
-	- [mail_20250609.pdf](mail_20250609.pdf)
+	- [mail_20250609.pdf](mail/mail_20250609.pdf)
 
 - [2025.07.23(Wed)\_査読状況確認メール](20250723.md#2025.07.23(Wed)%20_査読状況確認メール)
-	- [mail_20250724](mail_20250724.pdf)
+	- [mail_20250724](mail/mail_20250724.pdf)
 	  
-- [2025.08.25(Mon)\_採択通知](20250825.md#2025.08.25(Mon)%20_採択通知)
-	- [mail_20250825](mail_20250825.pdf)
+- [2025.08.25(Mon)\_採択通知](20250825/20250825.md#2025.08.25(Mon)%20_採択通知)
+	- [mail_20250825](mail/mail_20250825.pdf)
+	- [20250825_D結果](20250825/20250825_D.md#20250825_D結果)
+
+
+- 2025.08.30(Sat)_ 2回目投稿
+	- [entry_detail.md](20250830/entry_detail.md)
+	- [Final Review | IEEE Author Portal.pdf](20250830/Final%20Review%20|%20IEEE%20Author%20Portal.pdf)
+	- [photonics_with_mark.pdf](20250830/photonics_with_mark.pdf)
+	- [photonics.pdf](20250830/photonics.pdf)
+	- [ResponseLetter.pdf](20250830/ResponseLetter.pdf)
 
 ### Photonics Portal上のステータス
 - 2025.06.13(Fri): Awaiting Reviewer Select
