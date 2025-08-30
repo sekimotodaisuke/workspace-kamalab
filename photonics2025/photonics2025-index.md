@@ -85,6 +85,7 @@
 	- [photonics_DaisukeSEKIMOTO_250307.pdf](20250310/photonics_DaisukeSEKIMOTO_250307.pdf)
 	- Manuscript ID: PJ-015443-2025
 	- [Photonics Journal  Manuscript ID PJ0154432025.pdf](20250310/Photonics_Journal__Manuscript_ID_PJ0154432025.pdf)
+	- [PJ-015443-2025_Proof_hi](20250310/PJ-015443-2025_Proof_hi.pdf)
 
 - [2025.06.09 査読状況確認メール](20250609.md)
 	- [mail_20250609.pdf](mail/mail_20250609.pdf)
@@ -103,6 +104,9 @@
 	- [photonics_with_mark.pdf](20250830/photonics_with_mark.pdf)
 	- [photonics.pdf](20250830/photonics.pdf)
 	- [ResponseLetter.pdf](20250830/ResponseLetter.pdf)
+	- [IEEE Author Portalから投稿完了通知](mail/mail_20250830-1.pdf)
+	- [Photonicsから投稿完了通知](mail/mail_20250830-2.pdf)
+	- [proof](20250830/proof.pdf)
 
 ### Photonics Portal上のステータス
 - 2025.06.13(Fri): Awaiting Reviewer Select
@@ -114,3 +118,4 @@
 - 2025.08.15(Fri): UnderReview
 - 2025.08.25(Mon): Awaiting EIC Decision
 - 2025.08.25(Mon): Accept with Mandatory Minor Revisions (24-Aug-2025) / a revision has been started
+- 2025.08.30(Sat)]: Awaiting Admin Processing
