@@ -118,4 +118,4 @@
 - 2025.08.15(Fri): UnderReview
 - 2025.08.25(Mon): Awaiting EIC Decision
 - 2025.08.25(Mon): Accept with Mandatory Minor Revisions (24-Aug-2025) / a revision has been started
-- 2025.08.30(Sat)]: Awaiting Admin Processing
+- 2025.08.30(Sat): Awaiting Admin Processing
