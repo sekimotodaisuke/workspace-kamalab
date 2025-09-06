@@ -40,7 +40,7 @@
     
 - 2025.02.21: Accessからreject連絡あり
     
-    - [20250221_IEEE Access - Decision on Manuscript ID Access-2025-05055.pdf](20250221/20250221_IEEE_Access_-_Decision_on_Manuscript_ID_Access-2025-05055.pdf)
+    - [20250221_IEEE Access - Decision on Manuscript ID Access-2025-05055.pdf](mail/mail_20250221.pdf)
     
 - [2025.02.25 Discussion](20250225_Discussion.md)（Photonics Journalに投稿できるよう改良する）
     
@@ -93,7 +93,7 @@
 - [2025.07.23(Wed)\_査読状況確認メール](20250723.md#2025.07.23(Wed)%20_査読状況確認メール)
 	- [mail_20250724](mail/mail_20250724.pdf)
 	  
-- [2025.08.25(Mon)\_採択通知](20250825/20250825.md#2025.08.25(Mon)%20_採択通知)
+- [2025.08.25(Mon)\_修正必須採択通知](20250825/20250825.md)
 	- [mail_20250825](mail/mail_20250825.pdf)
 	- [20250825_D結果](20250825/20250825_D.md#20250825_D結果)
 
@@ -108,6 +108,19 @@
 	- [Photonicsから投稿完了通知](mail/mail_20250830-2.pdf)
 	- [proof](20250830/proof.pdf)
 
+- 2025.09.06(Fri)\_採択通知
+	- [20250905_AcceptedForPublication-mail](mail/mail_20250905.pdf)
+	- 図のファイル名を`fig/figxx_name.pdf`に変更
+	- Referenceを[IEEE Reference Preparation Assistant](https://refassist.ieee.org/)で確認
+		- 一部修正し，`No reference warnings for this article.`となった．
+		- [IEEE Reference Preparation Assistant Report.pdf](20250906/IEEE%20Reference%20Preparation%20Assistant%20Report.pdf)
+	- 正しくコンパイルできるかどうか[IEEE LaTeX Analyzer](https://latexqc.ieee.org/)で確認
+		- 図のドライバを変更し，正しくコンパイルできた
+			```
+			LaTeX Warning: Unused global option(s): [lettersize].
+			```
+		- [photonics.pdf](20250906/photonics.pdf)
+
 ### Photonics Portal上のステータス
 - 2025.06.13(Fri): Awaiting Reviewer Select
 - 2025.06.15(Mon): Awaiting Reviewer Response
@@ -120,3 +133,4 @@
 - 2025.08.25(Mon): Accept with Mandatory Minor Revisions (24-Aug-2025) / a revision has been started
 - 2025.08.30(Sat): Awaiting Admin Processing
 - 2025.09.03(Wed): Awaiting AE Recommendation
+- 2025.09.06(Sat): Accept for Final Files Submission
