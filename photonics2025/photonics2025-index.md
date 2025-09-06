@@ -116,6 +116,7 @@
 		- [IEEE Reference Preparation Assistant Report.pdf](20250906/IEEE%20Reference%20Preparation%20Assistant%20Report.pdf)
 	- 正しくコンパイルできるかどうか[IEEE LaTeX Analyzer](https://latexqc.ieee.org/)で確認
 		- 図のドライバを変更し，正しくコンパイルできた
+		- [Report | IEEE LaTeX Analyzer](20250906/Report%20|%20IEEE%20LaTeX%20Analyzer.pdf)
 			```
 			LaTeX Warning: Unused global option(s): [lettersize].
 			```
