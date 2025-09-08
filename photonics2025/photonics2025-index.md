@@ -121,7 +121,10 @@
 			LaTeX Warning: Unused global option(s): [lettersize].
 			```
 		- [photonics.pdf](20250906/photonics.pdf)
-
+- 2025.09.09(Tue)\_最終投稿
+	- [receipt mail](mail/mail_20250909-1.pdf)
+	- [IEEE Copyright Transfer Confirmation ](mail/mail_20250909-2.pdf)
+		- [CopyrightReceipt](20250909/CopyrightReceipt.pdf)
 ### Photonics Portal上のステータス
 - 2025.06.13(Fri): Awaiting Reviewer Select
 - 2025.06.15(Mon): Awaiting Reviewer Response
