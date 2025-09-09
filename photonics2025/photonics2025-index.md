@@ -1,12 +1,16 @@
 # Photonics 2025
 
-[IEEE Photonics Journal](https://ieeephotonics.org/publications/photonics-journal/)
+## Links
 
-[IEEE Xplore_Photonics Journal](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4563994)
+- [IEEE Photonics Journal](https://ieeephotonics.org/publications/photonics-journal/)
+- [IEEE Xplore_Photonics Journal](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4563994)
+- [IEEE Author Portal](https://ieee.atyponrex.com/submission/dashboard)
+- [Photonics Portal](https://mc.manuscriptcentral.com/pj-ieee)
+- [IEEE Author Gateway: Login](https://authorgateway.ieee.org/)
 
-[IEEE Author Portal](https://ieee.atyponrex.com/submission/dashboard)
+---
 
-[Photonics Portal](https://mc.manuscriptcentral.com/pj-ieee)
+## memo
 
 - row by rowでできなら作りたい
     
@@ -25,14 +29,15 @@
 
 [80cm先の1pixelあたりの撮影範囲 (0.1mm*0.1mm)](80cm先の1pixelあたりの撮影範囲.md)
 
+---
+
+## History
+
 - 2025.01.17: 山里先生，木下先生に提出
 	- https://kashikoi.slack.com/archives/C0896462JBW/p1737103243992369
-    
-    ![スクリーンショット 2025-01-18 15.04.41.png](20250117/image1.png)
-    
-    [journal.pdf](20250117/journal.pdf)
-    
-    [20250118_Contribution](20250117/20250118_Contribution.md)
+	- [スクリーンショット 2025-01-18 15.04.41.png](20250117/image1.png)
+	- [journal.pdf](20250117/journal.pdf)
+	- [20250118_Contribution](20250117/20250118_Contribution.md)
     
 - 2025.02.03: Access投稿
     - [access.pdf](20250203/access.pdf)
@@ -61,10 +66,9 @@
         - 理論（推定手法）
             - 1フレーム目は拡散光の傾きを取得
             - 2フレーム目以降は，各行で位置推定
-        
-        [Journalへの投稿について.pdf](mail/Journalへの投稿について.pdf)
-        
-        [修正案](修正案.md)
+				
+        - [Journalへの投稿について.pdf](mail/Journalへの投稿について.pdf)
+        - [修正案](修正案.md)
 - 2025.03.03 先生に第1版提出
    - 聞くこと
     
@@ -125,7 +129,13 @@
 	- [receipt mail](mail/mail_20250909-1.pdf)
 	- [IEEE Copyright Transfer Confirmation ](mail/mail_20250909-2.pdf)
 		- [CopyrightReceipt](20250909/CopyrightReceipt.pdf)
-### Photonics Portal上のステータス
+	- [Next Steps for Your IEEE Accepted Article (JPHOT3608630)](mail/mail_20250909-3.pdf)
+		- [IEEE Author Gateway](https://authorgateway.ieee.org/)にアクセスし，自分の論文を確認．
+	- [Please Submit Your IEEE Article Processing Charge(s)](mail/mail_20250909-4.pdf)
+		- 先生にslack, メールで転送を行い，支払い待ち
+- 2025.09.10(Wed)_
+
+### Status on the Photonics Portal
 - 2025.06.13(Fri): Awaiting Reviewer Select
 - 2025.06.15(Mon): Awaiting Reviewer Response
 - 2025.06.20(Fri): Under Review
