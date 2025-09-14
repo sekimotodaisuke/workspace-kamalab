@@ -133,7 +133,10 @@
 		- [IEEE Author Gateway](https://authorgateway.ieee.org/)にアクセスし，自分の論文を確認．
 	- [Please Submit Your IEEE Article Processing Charge(s)](mail/mail_20250909-4.pdf)
 		- 先生にslack, メールで転送を行い，支払い待ち
-- 2025.09.10(Wed)_
+- 2025.09.12(Fri)\_出版担当から修正依頼有り，修正版投稿
+	- [Your IEEE article for JPHOT3608630 is now available](mail/mail_20250912.pdf)
+	- [Proof: Proof-JPHOT_2025_3608630.pdf](20250912/Proof-JPHOT_2025_3608630.pdf)
+	- [修正版: JPHOT2025_3608630_AU.pdf](20250912/JPHOT2025_3608630_AU.pdf)
 
 ### Status on the Photonics Portal
 - 2025.06.13(Fri): Awaiting Reviewer Select
