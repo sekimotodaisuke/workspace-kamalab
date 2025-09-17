@@ -137,6 +137,9 @@
 	- [Your IEEE article for JPHOT3608630 is now available](mail/mail_20250912.pdf)
 	- [Proof: Proof-JPHOT_2025_3608630.pdf](20250912/Proof-JPHOT_2025_3608630.pdf)
 	- [修正版: JPHOT2025_3608630_AU.pdf](20250912/JPHOT2025_3608630_AU.pdf)
+- 2025.09.17(Wed)\_出版完了
+	- [Your IEEE Peer-Reviewed Accepted Manuscript can be downloaded (JPHOT3608630)](mail/mail_20250917.pdf)
+	- [JPHOT3608630](20250917/JPHOT3608630.pdf)
 
 ### Status on the Photonics Portal
 - 2025.06.13(Fri): Awaiting Reviewer Select
