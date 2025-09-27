@@ -1,0 +1,211 @@
+\documentclass[a4j,10pt]{jarticle}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[deluxe]{otf}
+\usepackage{fancyhdr}
+\usepackage[dvipdfmx, colorlinks=false, pdfborder={0 0 0}, bookmarks=true, bookmarksnumbered=true]{hyperref}
+\usepackage{pxjahyper} % 日本語しおり対応
+\usepackage[top=20truemm,bottom=20truemm,left=20truemm,right=20truemm]{geometry}
+\usepackage{titlesec}
+\usepackage{hanging}
+\usepackage{calc}
+\usepackage{appendix}
+\usepackage{caption}
+
+% ソースコードを載せる場合はコメントアウト
+% jlisting.styファイル必要
+% \usepackage{listings,jlisting}
+% \lstset{
+%     basicstyle=\ttfamily,
+%     breaklines=true, % 自動改行を有効にする
+%     columns=fullflexible,
+%     xleftmargin=46pt
+% }
+% \renewcommand{\lstlistingname}{ソースコード}
+
+
+% ==============================
+\newcommand{\fixedwidthsection}[1]{\makebox[1em][r]{#1}}
+\newcommand{\fixedwidthsubsection}[1]{\makebox[1em][r]{#1}}
+
+\titleformat{\section}{\normalsize\bfseries}{\fixedwidthsection{\Roman{section}.}}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\fixedwidthsubsection{\Alph{subsection}.}}{.5em}{}
+
+\makeatletter
+% section(番号の後.入れる，文字サイズをnormalsizeに変更)
+\renewcommand\thesection{\arabic{section}.}
+\renewcommand\thesubsection{\thesection\arabic{subsection}.}
+\renewcommand\thesubsubsection{\thesubsection\arabic{subsubsection}.}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}
+  {2.3ex \@plus.2ex}
+  {\normalfont\normalsize\bfseries}} 
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+% maketitle(文字サイズlargeに変更)
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\large \@title \par} %
+    \vskip 1em
+    {\normalsize
+      \lineskip .5em
+      \begin{tabular}[t]{c}
+        \@author
+      \end{tabular}\par}%
+    \vskip 1em
+    {\normalsize \@date}%
+  \end{center}%
+}
+\makeatother
+
+% ページスタイルをfancyに設定
+\pagestyle{fancy}
+\fancyhf{} % ヘッダーとフッターをクリア
+ 
+% ヘッダ，フッダの設定
+\fancyhead[R]{\fontsize{10}{12}\selectfont \textbf{\japanesetitle}}
+\fancyfoot[C]{\thepage}
+
+% ぶら下げインデント
+\newcommand{\hang}[1]{
+    \setlength{\labelwidth}{\widthof{\textbf{#1 }}}
+    \hangindent=\labelwidth
+    \hangafter=1
+    \noindent\textbf{#1}
+}
+% ==============================
+\graphicspath{{./pdf/}}
+
+\newcommand{\englishtitle}{Interpixel Interference Mitigation in Visible Light Communication Using Image Sensor}
+\newcommand{\japanesetitle}{イメージセンサを用いた可視光通信における画素間干渉の低減}
+\title{\englishtitle \\ \japanesetitle}
+
+\author{Y. Onodera, Y. Nakayama, H. Takano and D. Hisano}
+\date{}
+
+% ==============================
+
+\setcounter{section}{-1}	% アブスト用に0から開始
+
+\begin{document}
+\maketitle
+
+\hspace{10cm}
+\begin{tabular}{ll}
+	日付   & \the\year.\the\month.\the\day \\
+	学籍番号 & 2481018                       \\
+	名前   & 関本 大介                         \\
+\end{tabular}
+\vspace{1cm}
+
+\def\baselinestretch{0.1}
+\normalsize
+
+\section{Abstract}
+カメラベースの可視光通信システムにおけるデータレートを向上させるために、LEDアレイの複数LEDを用いて1フレームで複数ビットを送信する。しかし問題は、LEDは常にある程度のブルーミング効果を伴って画像に記録されることである。この効果により、画像中の元のLEDの周囲の画素の強度が増加する。複数のLEDを使用すると、すべてのLEDからのブルーミング効果が重なり、受信信号の品質を大きく劣化させる画素間干渉（IPI）問題を引き起こす。本論文ではブルーミング効果を解析し、LEDアレイにおける「点灯」LEDの数が増えるとIPIが増加することを明らかにする。この解析に基づき、本論文では各送信フレームにおける「点灯」LED数を最小化し、IPI効果を低減する差分符号化を提案する。提案方式はシミュレーションにより検証され、適用することで信号品質を示すビット誤り率（BER）が低下する、すなわち通信品質が向上することが示された。
+
+
+\section{序論}
+世界的に通信容量の需要は急速に増大しているが、利用可能な無線周波数帯域は限られている。したがって、可視光通信（Visible Light Communication, VLC）技術は将来の無線通信技術として注目されている。無線周波数（RF）通信と比較して、VLCには広帯域、環境への無害性、高いセキュリティ、周波数の再利用性の高さといった多くの利点がある。
+
+VLCシステムの受信機には大きく2種類がある。フォトダイオードとイメージセンサである。このうちイメージセンサは以下の理由から有利な選択肢となる。カメラは空間分離能力を持ち、異なる光源を区別できるため、送信機間の干渉や環境光によるノイズを低減できる。さらにカメラは測位機能を容易に実現できる。こうした理由から、イメージセンサを用いたVLCは多くの研究者の注目を集めている。
+
+カメラベースのVLCシステムにおいてデータレートを向上させるには、単一のLEDチップではなく、複数のLEDチップから構成されるLEDアレイを用いることが考えられる。これにより、1フレームで複数ビットの送信が可能となる。しかし、複数のLEDを用いることで新たな課題が発生する。それが**画素間干渉（Interpixel Interference, IPI）**である。
+
+基本的に、どのようなカメラを受信機として用いても、LEDは常にある程度のブルーミング効果を伴って画像に記録される。このブルーミング効果により、画像中のLEDの周囲画素の強度が増加する。複数LEDを用いた場合、それぞれのブルーミングが周囲に広がり重なり合うため、IPIが発生する。IPIの結果、LEDの点灯／消灯状態を判定することが困難になり、受信信号のビット誤り率（BER）が増加する。
+
+従来研究では、ブルーミング効果を推定して画像処理により除去する方法（例：Kasashimaら）、二次多項式近似による短距離通信向け手法、カメラの露光設定を調整する手法などが提案されている。しかし、これらは環境依存性が高かったり、信号品質を低下させたりと課題がある。
+
+本研究では、IPI効果を数学的に解析し、その影響がLEDアレイ内の点灯LED数に依存することを明らかにする。そして、この問題を解決するために、差分符号化（Differential Coding） を提案する。これにより、各送信フレームにおける点灯LED数を最小化し、IPI効果を抑制できる。提案方式はシミュレーションにより検証され、データレートを犠牲にすることなく受信信号のBERを改善できることを示す。
+
+この章は、研究の背景と課題（ブルーミング効果 → IPI）、従来法の限界、そして提案手法（差分符号化）の位置づけを示しています。
+
+\section{システムモデルとブルーミング効果}
+
+\subsection{システム構造}
+
+本研究で考えるシステム構成を図1に示す。送信側は m×n のLEDアレイを用い、受信側はハイスピードカメラである。入力データはエンコーダで符号化され、LEDドライバへ送られる。ドライバはLEDアレイの各LEDへ電力を供給し、それぞれのLEDは点滅状態（オンまたはオフ）を示す。カメラが撮影した画像には、LEDアレイの点灯状態が反映される。画像処理により各LEDのオン・オフを判定し、それをビット0または1に復号する。
+
+\subsection{送信機}
+
+各LEDは1ビットを送信する。ビットは$x_{r,c}(t) \in [0, 1]$で表され、$r, c$はLEDアレイ内の行・列インデックスである。NRZ-OOK変調が使われ、パルス持続時間Tで光信号を送信する。LEDに与えられる電力Pを用いて送信光強度は次式で表される：式(1)
+
+LEDに供給される電力を$P$とすると、パルス関数は次のように表される: 式(2)．
+
+\subsection{受信機}
+
+あるLEDから受信する光強度は式(3)で与えられる．ここで、$R,C$はLEDアレイ内の位置$(r,c)$に対応する画素座標であり、$\theta$は天候条件によって決まる環境利得、$\theta_{R,C}$は外光によるノイズである。本論文では、天候がチャネルに影響を及ぼさないと仮定し、$\theta=1$とする。
+
+カメラとLED間で完全な同期が達成されていると仮定すると、画像中のLEDの画素値（すなわち受信信号）は、受信光パワーとカメラの露光時間から次式により計算される [13]：式(4)
+ここで、$Y_{R,C}^{PV}$は画像中のLEDの画素値、$Y_{R,C}$は受信光パワー、$t_H$はカメラの露光時間、$ED(Y_{R,C},t_H)$は露光差の関数、$\gamma$ はカメラメーカーによって決定されるハードウェアパラメータであるガンマ値である。
+ここでいう「露光差」とは、2種類の露光値の差を意味する。
+1つ目は「表示露光値（indicated exposure value）」であり、LEDを中間グレー画像として撮影するのに必要なカメラ露光設定を表す。8ビットカラー画像において、中間グレー画像の画素値は118であり、最大画素値は255である。
+2つ目は「設定露光値（set exposure value）」であり、現在のカメラ露光設定を表す。
+この露光差に基づいて、LEDの画素値を計算できる。
+
+\section{ブルーミング効果とIPI効果}
+
+\subsection{ブルーミング効果}
+
+この節ではブルーミング効果が画素値に与える影響を説明する。実際には、撮影画像には常にある程度のブルーミング効果が発生する。その程度はレンズの品質、特にカメラの露光設定に依存する。
+イメージセンサは基本的に光子を電荷に変換する2次元のフォトダイオード（画素）のアレイで構成されている。各フォトダイオードには保持できる電荷量に制限がある。カメラ設定が過露光になると、対象となるLED領域のフォトダイオードは過剰な光子を受け取り、その余剰電荷が周囲のフォトダイオードへ漏れ出し、ブルーミング効果を引き起こす。過露光が強いほどブルーミング効果も強くなる。また、撮影画像におけるLEDの見かけの大きさが大きいほどブルーミング効果は強くなる。
+
+図2にブルーミング効果の例を示す。左と右はいずれも同じLEDを撮影した画像だが、右側はより強い過露光で撮影されており、ブルーミングが顕著である。これにより、LED周辺の画素強度が増加し、右画像の方が広範囲に影響を及ぼしている。
+さらに、図3はブルーミング効果がLED中心からの距離に応じて減少することを示している。距離 $s$離れた画素に対し、LEDが引き起こす画素間干渉は次式で表される：式(5)．ここで、$\sigma$はブルーミング係数である。
+
+\subsection{画素間干渉効果}
+
+信のデータレートを向上させるために、LEDアレイの複数LEDが同時に使用される。このとき、ブルーミング効果が重なり合うことで 画素間干渉（Interpixel Interference, IPI） が生じる。
+図4に示すように、あるLEDの周辺画素には隣接する複数のLEDからの干渉成分$I_\alpha, I_\beta$が加わる。全ての隣接LEDからの干渉を合計したものがその画素におけるIPI効果$E_{IPI}$であり、次式で表される：式(6)．
+
+次に、図5のように撮像モデルを考えると、イメージセンサ上でのLED間隔$s$とLEDアレイ上の実際の間隔$S$には以下の関係がある：式(7)．
+ここで $L$は通信距離、$f$はカメラレンズの焦点距離である。これを式に代入すると、IPI効果は次式で表される：式(8)．
+
+この式から、IPI効果はブルーミング係数$\sigma$，LED間隔$S$，通信距離$L$，アレイ内で点灯しているLEDの数の4つの要因に依存することが分かる。
+具体的には、ブルーミング係数、通信距離、点灯LED数が増えるとIPIは大きくなり、LED間隔が広がるとIPIは小さくなる。
+図6(a), (b) は、ブルーミング強度やLED間隔を変化させたときのBERへの影響を示している。例えば通信距離50 m、焦点距離35 mmの場合、ブルーミングが強いほど、またLED間隔が狭いほどBERは増加する。
+
+IPIを考慮すると、受信信号は次式のように表される：式(9).
+
+その画素値は次のようになる：式(10)．
+
+\section{提案する差分符号化}
+
+\subsection{提案差分符号の原理}
+
+式(8)から明らかなように、IPI効果を低減するには、隣接LEDからの干渉成分$I_\alpha, I_\beta$の寄与をできるだけ少なくする必要がある。したがって、本研究で提案する差分符号化の主なアイデアは、1フレーム内の点灯LED数（ON LED数）を減らすことである。
+ビット1を点灯LEDで表現すると、差分符号化では入力ビット列を前フレームと比較し、ハミング距離（Hamming Distance, HD） を計算する。XOR演算により得られた差分列の中で、点灯数が少ない方を送信することで、常に「点灯LEDの数が少ない」フレームを送信できる。
+
+\subsection{提案差分符号の単純なバージョン}
+
+入力ビット列を$m \times n$行列に配置して処理を行う。現在フレーム$x_{r,c}(t)$と直前フレーム$x_{r,c}(t−1)$とのハミング距離$HD$は次式で定義される：式(11)．ここで，$a_{r,c}(1)$は次に与えるXOR演算の結果である．式:(12)
+，ここで$\oplus$はXOR演算子を表す．
+
+HD値とは、現在のビット列と直前のビット列の間で異なるビットの数を表す。計算されたHD値は、ビット列の総ビット数の半分に等しい閾値と比較される。その比較結果に応じて、送信される符号化ビット列は次のように与えられる（式(13)）。
+
+式(13)の意味は次の通りである。現在のビット列と直前のビット列との間で異なるビットの数が総ビット数の半分未満である場合、差分、すなわち異なるビットの集合のみを送信する。一方、2つのビット列の間で一致するビットの数が総ビット数の半分未満である場合、類似、すなわち一致するビットの集合のみを送信する。結果として、送信されるビット列に含まれるビット1の数は常にビット列全体の50\%未満となる。
+
+提案する符号化方式の単純版は、元のビット列と比べて常にビット1の数が少ない符号化列を保証するものの、その有効性は「Flipping符号化」と呼ばれるより単純な方式とほぼ同程度である。Flipping符号化では、ビット列におけるビット1とビット0の数を比較し、ビット1が少なければそのまま送信し、ビット1が多ければ全ビットを反転させて送信する。これにより、送信されるビット1の数が常に全体の50\%未満になることが保証される。
+
+本研究で単純なFlipping符号化ではなく提案する差分符号化を用いる理由は、差分符号化が複数の過去参照フレームを利用することで、その有効性を大幅に向上させられる点にある。この仕組みについては次節で述べる。
+
+\subsection{複数の過去の参照フレームを用いた提案差分符号化}
+
+現在フレームにおける「ON」LEDの数を減らすために、現在のビット列は直前のビット列だけでなく、複数の過去参照フレームのビット列とも比較され、HD値が計算される。
+ここで、$HD_i$は現在のビット列と$i$フレーム前のビット列とのハミング距離を表す。
+$HD_i$の値は次式で与えられる: 式(14)
+ここで、$a_{r,c}(i)$は、現在のビット列$x_{r,c}(t)$と、$i$フレーム前の参照フレームにおけるビット列$x_{r,c}(t−i)$とのXOR演算の結果である：式(15)．ここで，$\oplus$は演算子である．
+
+
+
+
+\end{document}
