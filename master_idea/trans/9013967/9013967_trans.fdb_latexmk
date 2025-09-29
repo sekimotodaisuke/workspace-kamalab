@@ -1,15 +1,23 @@
 # Fdb version 4
-["dvipdf"] 1759165049.37497 "10233956_trans.dvi" "10233956_trans.pdf" "10233956_trans" 1759165054.72534 0
-  "10233956_trans.dvi" 1759165057.05782 11204 3c74c20ac714dc67ed53df2d35cdfbd9 "latex"
+["dvipdf"] 1759171877.54447 "9013967_trans.dvi" "9013967_trans.pdf" "9013967_trans" 1759171878.61231 0
+  "9013967_trans.dvi" 1759171877.43235 30420 bf2c1ec6cf471629bc0f03c553b23c98 "latex"
   (generated)
-  "10233956_trans.pdf"
+  "9013967_trans.pdf"
   (rewritten before read)
-["latex"] 1759165054.73787 "10233956_trans.tex" "10233956_trans.dvi" "10233956_trans" 1759165057.1629 2
+["latex"] 1759171875.30086 "9013967_trans.tex" "9013967_trans.dvi" "9013967_trans" 1759171878.60884 0
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/ecbx1000.tfm" 1136768653 3584 2d666ecf6d466d8b007246bc2f94d9da ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/ecrm0500.tfm" 1136768653 3584 178baad7ffca7f5d3428a83bd7cc64c3 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/ecrm0700.tfm" 1136768653 3584 cf973739aac7ab6247f9150296af7954 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/ecrm1000.tfm" 1136768653 3584 adb004a0c8e7c46ee66cad73671f37b4 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/ecrm1200.tfm" 1136768653 3584 f80ddd985bd00e29e9a6047ebd9d4781 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam5.tfm" 1246382020 924 9904cf1d39e9767e7a3622f2a125a565 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam7.tfm" 1246382020 928 2dc8d444221b7a635bb58038579b861a ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm" 1246382020 908 2921f8a10601f252058503cc6570e581 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm" 1246382020 940 75ac932a52f80982a9f8ea75d03a34cf ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm" 1246382020 940 228d6584342e91276bf566bcf9716b83 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/bxjatoucs/bxjatoucs-cid.tfm" 1571867428 92388 7031e5a1936cb30180e7c99464bb574a ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/bxjatoucs/bxjatoucs-jis.tfm" 1571867428 31380 1d09ef146eecd6f0f49e1f330de6fb2e ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/bxjatoucs/bxjatoucs-tojis.tfm" 1721683517 94324 1b0c2b2670e43bb1fd20f50beed88607 ""
@@ -30,6 +38,9 @@
   "/usr/local/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty" 1593379760 20089 80423eac55aa175305d35b49e04fe23b ""
   "/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty" 1575152242 21514 b7557edcee22835ef6b03ede1802dad4 ""
   "/usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty" 1576624663 7008 f92eaa0a3872ed622bbf538217cd2ab7 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty" 1359763108 5949 3f3fd50a8cc94c3d4cbf4fc66cd3df1c ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd" 1359763108 961 6518c6525a34feb5e8250ffa91731cff ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd" 1359763108 961 d02606146ba5601b5645f987c92e6193 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty" 1748806692 2222 27db7d52163edae53881b71ff62e754e ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty" 1748806692 4173 1b3e76addfb8afcb47db4811d66e1dc6 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty" 1750190222 88401 0c3d1897569ad77cb9d8fb25b0bdf668 ""
@@ -84,12 +95,12 @@
   "/usr/local/texlive/2025/texmf-dist/web2c/texmf.cnf" 1749313668 42213 4e2ca030e8e2640502016e9e45868dcb ""
   "/usr/local/texlive/2025/texmf-var/web2c/euptex/platex.fmt" 1753597025 3609306 6cc45fd5d0c0a3b4131abfa1ad745b97 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "10233956_trans.aux" 1759165057.05739 445 1356c21a21e2708773e6d07cbac6d587 "latex"
-  "10233956_trans.out" 1759165057.05759 381 01182fc771ac3dfbc49fc47a14bbf87f "latex"
-  "10233956_trans.tex" 1759165053.84727 16281 b2a9af186eea9bbe9a5929fc907b4d13 ""
+  "9013967_trans.aux" 1759171877.42587 1128 7420e176cfc1a77a5342dc93d66abf4a "latex"
+  "9013967_trans.out" 1759171877.43041 1138 c1d0b0c418b13ad35ee36cef75b5ae8f "latex"
+  "9013967_trans.tex" 1759171874.83708 21547 62c976678b3c68ae4eb56dedd36e360b ""
   (generated)
-  "10233956_trans.aux"
-  "10233956_trans.dvi"
-  "10233956_trans.log"
-  "10233956_trans.out"
+  "9013967_trans.aux"
+  "9013967_trans.dvi"
+  "9013967_trans.log"
+  "9013967_trans.out"
   (rewritten before read)
