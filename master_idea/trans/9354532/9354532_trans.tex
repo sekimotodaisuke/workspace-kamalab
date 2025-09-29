@@ -1,0 +1,151 @@
+\documentclass[a4j,10pt]{jarticle}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{siunitx}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[deluxe]{otf}
+\usepackage{fancyhdr}
+\usepackage[dvipdfmx, colorlinks=false, pdfborder={0 0 0}, bookmarks=true, bookmarksnumbered=true]{hyperref}
+\usepackage{pxjahyper} % 日本語しおり対応
+\usepackage[top=20truemm,bottom=20truemm,left=20truemm,right=20truemm]{geometry}
+\usepackage{titlesec}
+\usepackage{hanging}
+\usepackage{calc}
+\usepackage{appendix}
+\usepackage{caption}
+
+% ソースコードを載せる場合はコメントアウト
+% jlisting.styファイル必要
+% \usepackage{listings,jlisting}
+% \lstset{
+%     basicstyle=\ttfamily,
+%     breaklines=true, % 自動改行を有効にする
+%     columns=fullflexible,
+%     xleftmargin=46pt
+% }
+% \renewcommand{\lstlistingname}{ソースコード}
+
+
+% ==============================
+\newcommand{\fixedwidthsection}[1]{\makebox[1em][r]{#1}}
+\newcommand{\fixedwidthsubsection}[1]{\makebox[1em][r]{#1}}
+
+\titleformat{\section}{\normalsize\bfseries}{\fixedwidthsection{\Roman{section}.}}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\fixedwidthsubsection{\Alph{subsection}.}}{.5em}{}
+
+\makeatletter
+% section(番号の後.入れる，文字サイズをnormalsizeに変更)
+\renewcommand\thesection{\arabic{section}.}
+\renewcommand\thesubsection{\thesection\alph{subsection}.}
+\renewcommand\thesubsubsection{\thesubsection\arabic{subsubsection}.}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}
+  {2.3ex \@plus.2ex}
+  {\normalfont\normalsize\bfseries}} 
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+% maketitle(文字サイズlargeに変更)
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\large \@title \par} %
+    \vskip 1em
+    {\normalsize
+      \lineskip .5em
+      \begin{tabular}[t]{c}
+        \@author
+      \end{tabular}\par}%
+    \vskip 1em
+    {\normalsize \@date}%
+  \end{center}%
+}
+\makeatother
+
+% ページスタイルをfancyに設定
+\pagestyle{fancy}
+\fancyhf{} % ヘッダーとフッターをクリア
+ 
+% ヘッダ，フッダの設定
+\fancyhead[R]{\fontsize{10}{12}\selectfont \textbf{\japanesetitle}}
+\fancyfoot[C]{\thepage}
+
+% ぶら下げインデント
+\newcommand{\hang}[1]{
+    \setlength{\labelwidth}{\widthof{\textbf{#1 }}}
+    \hangindent=\labelwidth
+    \hangafter=1
+    \noindent\textbf{#1}
+}
+% ==============================
+\graphicspath{{./pdf/}}
+
+\newcommand{\englishtitle}{Enabling Secret Key Distribution Over Screen-to-Camera Channel Leveraging Color Shift Property}
+\newcommand{\japanesetitle}{スクリーンカメラ通信路における色位相ズレ特性を活用した秘密鍵配布の実現}
+\title{\englishtitle \\ \japanesetitle}
+
+\author{H.\,Liu, C.\,Shi and Y.\,Chen}
+\date{}
+
+% ==============================
+
+\setcounter{section}{-1}	% アブスト用に0から開始
+
+\begin{document}
+\maketitle
+
+\hspace{10cm}
+\begin{tabular}{ll}
+	日付   & \the\year.\the\month.\the\day \\
+	学籍番号 & 2481018                       \\
+	名前   & 関本 大介                         \\
+\end{tabular}
+\vspace{1cm}
+
+\def\baselinestretch{0.1}
+\normalsize
+
+\section{Abstract}
+近年，画面とカメラの普及に伴い，バーコードや目立たない光学パターンといった，画面からカメラへのチャネルに基づく可視光通信（VLC: Visible Light Communication）が登場している．広視野角の画面や高性能カメラの普及は可視光通信に対する重大な脅威ともなっており，画面からカメラへのチャネルにおける情報漏洩の問題はこれまでほとんど研究されてこなかった．本論文では，画面からカメラへのチャネルにおける色情報のずれ特性を活用した秘密鍵配布システムを提案する．この設計を可能にするために，秘密鍵を画面上の一意な光学パターンへと写像する2つの実用的な秘密鍵配布手法（鍵一致ベース法および最寄り次ホップベース法）を開発する．これにより，アクセス可能な領域に位置する正規ユーザのみが正しくデコード可能となる．また，両手法のセキュリティに関する理論解析も行う．提案システムは市販の機器を用いて実装され，様々な実験シナリオにおいて検証を行った．その結果，正規ユーザに対しては高いビットデコード精度を実現しつつ，攻撃者に対しては低い復元精度を維持できることが示された．
+
+\section{序論}
+無線技術の爆発的な普及により，無線周波数帯域の枯渇が生じており，また無線チャネルの開放性は多くのデバイスに深刻なセキュリティ脅威をもたらしている．したがって，無線周波数通信に代わる補完的技術の必要性が高まっている．近年，特に画面-カメラチャネルを用いた可視光通信（VLC: Visible Light Communication）が，有望な近距離通信技術として登場している[1]–[9]．
+この画面-カメラチャネル上でメッセージを伝送するために，バーコード（すなわち人間の目にも見える機械可読な光学ラベル）や，目立たない光学パターン（すなわち人間の目の輝度感度の低さや時間的フリッカ融合特性により不可視な光学パターン）など，様々な手法が活発に研究されている．
+NFC（近距離無線通信）やその他のRF（無線周波数）ベースの近距離通信技術は，近距離通信を安全に実現するために追加のハードウェアサポートを必要とするが，VLCは多くの電子機器に画面とカメラが広く採用されていることから，より実用的な環境で展開可能である．我々は，画面-カメラチャネルを用いたVLCが近距離無線通信の有力技術となり，セキュリティ要求の高いモバイルアプリケーションやInternet of Things（IoT）サービスに利益をもたらすと考える．
+たとえば，ソーシャルな場面やビジネスミーティングにおける名刺や文書の交換など，モバイル端末間でのプライベートな情報共有の需要が高まっている[10],[11]．NFCや短距離RFチャネルはリプレイ攻撃や中間者攻撃（man-in-the-middle attack）に晒されやすい[12]のに対し，VLCを用いたモバイル情報共有は，可視光信号の直進伝播性により，このような脅威に本質的に対抗可能である．
+さらに，モバイル決済やチケット発券システム[13]は，その普遍的な決済手段としての可能性や，金融資産への即時アクセスのために，ますます普及している．NFCやRF技術に基づく既存のモバイル決済手法は，盗聴やDDoS攻撃など様々な攻撃に対して脆弱である[14]．一方で，IoTの台頭に伴い，その制約されたリソースに起因するセキュリティ上の脆弱性が様々な攻撃者にとって魅力的な標的となっている．
+将来のモバイル決済やIoTシステムは，画面上の可視光信号を操作して画面コンテンツに埋め込まれた情報を秘匿することにより，これらの脆弱性を克服し得るであろう[3],[15]．
+
+広視野角のLEDスクリーンおよび高性能カメラを搭載した一般的なモバイルデバイスの普及により，画面からカメラへのチャネルを通じた情報漏洩の脅威は無視できないものとなっている．モバイル決済やチケットシステムといった，セキュリティ要求の高い新興アプリケーションへのVLCの導入を成功させるには，画面からカメラへのチャネルの開放性に起因するこの本質的なセキュリティ脆弱性に対処することが極めて重要である．近年の研究の多くは，可視光通信のデータ伝送性能の向上を目指しているが，画面からカメラへのチャネル上でのデータ伝送の安全性確保については，ほとんど研究されていない．
+AES（Advanced Encryption Standard）やPKI（公開鍵基盤: Public Key Infrastructure）[16]などの従来のデータ暗号化手法は，秘密鍵に関する事前知識を必要とするか，あるいは秘密鍵配布のための中央集権的な管理機関に依存している．しかし，インフラ管理が存在しない多くの短距離デバイス間通信のシナリオ，特に画面からカメラへのチャネルにおいては，これらの前提条件を満たすことは困難である．さらに，無線チャネルにおける物理層ベースの秘密鍵抽出手法[17]–[20]は，画面からカメラへのチャネルが相反性（reciprocity）を持たないため，可視光チャネルには適用できない．
+本論文では，盗聴者の存在下で目立たない光学パターンを用いた可視光チャネルにおける鍵配布のセキュリティ確保に焦点を当てる．秘密鍵の配布は，安全なデータ伝送を実現するための第一段階であるからである．最近の研究では，SBVLC（Secure Barcode-based VLC）[11]と呼ばれる，バーコードを用いた安全な可視光通信システムが提案されており，これはユーザの動作によって引き起こされる視角変化に大きく依存している．Kaleido[21]は，画面から目へのチャネルと画面からカメラへのチャネルの間の差異を利用し，ランダムな目立たない光学パターンを用いて不正なユーザによる録画を防止するが，このようなランダムな光学パターンは，画面からカメラへの通常のデータ通信を妨げることにもなる．
+
+データ通信を可能にしながら同時にデータ機密性を維持するためには，画面からカメラへのチャネル上での敵対的な盗聴行為に対抗できる新たな情報セキュリティシステムが必要である．Kimら[22]は，ツイステッドネマティックLCDスクリーン上において，異なる視角から2つの独立した映像を同時に提示するために，色情報のずれを利用している．この着想に触発され，我々はスクリーン上の色情報のずれ特性に着目した詳細な実験的検討を行った．我々の実験研究は，カメラの視角を変化させると，撮影されたスクリーンコンテンツに一貫した色情報のずれパターンが生じることを示した．具体的には，カメラがスクリーンに対して異なる相対角度に位置する場合，カメラにより撮影されたスクリーンコンテンツの色情報の強度が異なることが明らかとなった．
+このような知見により，我々は特定の視角にいるユーザのみが正しくデコードできるようなカスタマイズされた光学パターンをスクリーン上に設計することを考案した．データストリームは，これらの光学パターンにマッピングされた秘密鍵によって符号化され，可視光チャネルを通じて安全に伝送される．同時に，攻撃者が正規ユーザの視角に位置しない限り，光学パターンを推定することは困難である．
+
+以上の知見に基づき，我々は可視光チャネル上の独自の色情報のずれ特性を活用した秘密鍵配布システムを設計する．我々は，正規ユーザが秘密鍵を正しくデコードし受信できることを保証する「正規ユーザアクセス領域」を明確に定義することを目標とする．ユーザが存在する周辺領域を「正規ユーザアクセス領域」と定義する．この領域外にいる非正規ユーザは，秘密情報を全く，あるいは部分的にしか復元することができない．もし非正規ユーザが正規ユーザアクセス領域に侵入した場合，正規ユーザに攻撃者として発見される可能性が高まり，その攻撃意図は失敗することとなる．このような設計を実現するため，我々は，秘密鍵をスクリーン上の格子状光学パターンに写像する実用的な秘密鍵配布アルゴリズムを開発する．提案手法は，秘密鍵を正規ユーザが正しく認識可能にし，かつ通常のデータストリームの伝送を可能とする．提案システムのスループットは，通常の可視光通信システムと同程度であり，セキュリティ機構によって導入されるオーバーヘッドが小さいことを示している．具体的には，本研究において以下の主要な貢献を行う：
+%
+\begin{itemize}
+	\item スクリーンに対する視角の変化が，撮影されたスクリーンコンテンツにおける色情報のずれを引き起こすという重要な事実を明らかにすること．この有用な現象により，正規ユーザアクセス領域の設計が可能となる．
+	\item 盗聴攻撃者の存在下で，可視光チャネルにおける独自の色情報のずれ特性を活用した秘密鍵配布を提案すること．
+	\item スクリーン上の色情報のずれパターンを符号化することによってデータ伝送を保護するため，鍵一致ベース法および最寄り次ホップベース法という2つの実用的な秘密鍵配布アルゴリズムを開発すること．
+	\item 提案するアルゴリズムのセキュリティに関する理論解析を提示し，攻撃者が秘密鍵を傍受することの困難さを示すこと．
+	\item 秘密鍵配布システムの試作を行い，広範な実験によってその性能を検証し，提案する両方の鍵配布アルゴリズムの有効性および効率性を確認すること．
+\end{itemize}
+
+\section{関連研究}
+% ここから
+
+\section{結果}
+
+
+\section{結論}
+\end{document}

@@ -1,0 +1,148 @@
+\documentclass[a4j,10pt]{jarticle}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{siunitx}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[deluxe]{otf}
+\usepackage{fancyhdr}
+\usepackage[dvipdfmx, colorlinks=false, pdfborder={0 0 0}, bookmarks=true, bookmarksnumbered=true]{hyperref}
+\usepackage{pxjahyper} % 日本語しおり対応
+\usepackage[top=20truemm,bottom=20truemm,left=20truemm,right=20truemm]{geometry}
+\usepackage{titlesec}
+\usepackage{hanging}
+\usepackage{calc}
+\usepackage{appendix}
+\usepackage{caption}
+
+% ソースコードを載せる場合はコメントアウト
+% jlisting.styファイル必要
+% \usepackage{listings,jlisting}
+% \lstset{
+%     basicstyle=\ttfamily,
+%     breaklines=true, % 自動改行を有効にする
+%     columns=fullflexible,
+%     xleftmargin=46pt
+% }
+% \renewcommand{\lstlistingname}{ソースコード}
+
+
+% ==============================
+\newcommand{\fixedwidthsection}[1]{\makebox[1em][r]{#1}}
+\newcommand{\fixedwidthsubsection}[1]{\makebox[1em][r]{#1}}
+
+\titleformat{\section}{\normalsize\bfseries}{\fixedwidthsection{\Roman{section}.}}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\fixedwidthsubsection{\Alph{subsection}.}}{.5em}{}
+
+\makeatletter
+% section(番号の後.入れる，文字サイズをnormalsizeに変更)
+\renewcommand\thesection{\arabic{section}.}
+\renewcommand\thesubsection{\thesection\arabic{subsection}.}
+\renewcommand\thesubsubsection{\thesubsection\arabic{subsubsection}.}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}
+  {2.3ex \@plus.2ex}
+  {\normalfont\normalsize\bfseries}} 
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+% maketitle(文字サイズlargeに変更)
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\large \@title \par} %
+    \vskip 1em
+    {\normalsize
+      \lineskip .5em
+      \begin{tabular}[t]{c}
+        \@author
+      \end{tabular}\par}%
+    \vskip 1em
+    {\normalsize \@date}%
+  \end{center}%
+}
+\makeatother
+
+% ページスタイルをfancyに設定
+\pagestyle{fancy}
+\fancyhf{} % ヘッダーとフッターをクリア
+ 
+% ヘッダ，フッダの設定
+\fancyhead[R]{\fontsize{10}{12}\selectfont \textbf{\japanesetitle}}
+\fancyfoot[C]{\thepage}
+
+% ぶら下げインデント
+\newcommand{\hang}[1]{
+    \setlength{\labelwidth}{\widthof{\textbf{#1 }}}
+    \hangindent=\labelwidth
+    \hangafter=1
+    \noindent\textbf{#1}
+}
+% ==============================
+\graphicspath{{./pdf/}}
+
+\newcommand{\englishtitle}{Smartphone-Screen-Based, Low-Luminance Uplink Optical Camera Communication by Blue-Color Adaptive Thresholding}
+\newcommand{\japanesetitle}{スマートフォンスクリーンに基づく青色適応閾値処理による低輝度上り光カメラ通信}
+\title{\englishtitle \\ \japanesetitle}
+
+\author{A.\,Kawade, W.\,Chujo and K.\,Kobayashi}
+\date{}
+
+% ==============================
+
+\setcounter{section}{-1}	% アブスト用に0から開始
+
+\begin{document}
+\maketitle
+
+\hspace{10cm}
+\begin{tabular}{ll}
+	日付   & \the\year.\the\month.\the\day \\
+	学籍番号 & 2481018                       \\
+	名前   & 関本 大介                         \\
+\end{tabular}
+\vspace{1cm}
+
+\def\baselinestretch{0.1}
+\normalsize
+
+\section{Abstract}
+スマートフォン画面ベースのアップリンク光カメラ通信（OCC: Optical Camera Communication）のデータレートおよびセキュリティを向上させるために，空間分割多重（SDM: Space Division Multiplexing）に対して青色適応しきい値処理を用いる．輝度値111において，75キロシンボル毎秒（kilo symbols/s）までの誤りなし伝送が達成される．
+
+\section{序論}
+発光ダイオード（LED）照明またはデジタルサイネージから個別の受信機への下り方向の可視光通信（VLC: Visible Light Communication）においては，スマートフォンに内蔵されたもののようなカメラをVLC受信機として用いる光カメラ通信（OCC: Optical Camera Communication）が広く研究されている．一方で，上り方向のVLCでは，受信機として一般的にフォトダイオード（PD: Photodiode）が用いられている[1, 2]．上り方向OCCに関する研究は非常に少ない．本研究では，スマートフォン画面からの送信機から屋内カメラ受信機への上り方向OCCを調査し，スマートフォンを用いた全二重または多元接続OCCの実現を目指す．スマートフォン画面ベースのOCCに関しては，短距離のスマートフォン間OCCが研究されている[3]．スマートフォン画面は，白と黒のセルで構成された空間分割多重（SDM: Space-Division-Multiplexing）2値画像を送信する．対向するスマートフォンカメラは，Otsu法[4]に基づくしきい値により，撮影画像に対してシンボル判定を行う．本研究では，SDMの容量をさらに増加させるために，各3×3セル内において隣接する8セルパターンに基づき中央セルに対して最適なしきい値を割り当てる適応しきい値処理を利用する．さらに，画面画像の物理層セキュリティを高めるために，可能な限り低輝度の青色OCCを目指す．
+
+\section{青色適応閾値アルゴリズム}
+空間分割多重光カメラ通信（SDM-OCC: Space-Division-Multiplexing Optical Camera Communication）は，青と黒のセルから構成される$n \times n$セルの2値画像を連続的に送信する．画像センサ受信機は背景光を抑制し，画素値に対してしきい値を設定することでシンボル判定を行う．しかしながら，送信距離およびセル数が増加するにつれて，青と黒のセル間の空間的なシンボル間干渉（ISI: Inter-Symbol Interference）が増大し，固定しきい値によるシンボル判定が困難になる．適応的にシンボル判定を行うために，$n \times n$セルは図1(a)に示すように，すべて$3 \times 3$セルに分割される．各$3 \times 3$セルにおいて，外側8セルパターンに基づいて中央セルに対する最適なしきい値が適応的に決定される．外側の8セルパターンは中央セルと同様に未知であるが，固定しきい値によって推定される．
+
+\subsection{低空間ISI}
+図1(b)は，空間ISIが低いときに$n \times n$セルで構成された撮影画像上の青と黒のセルの受信画素値分布の概略図を示す．セル間の空間ISIが低いため，青セルクラスと黒セルクラスは完全に分離される．青セルクラスの最小画素値と黒セルクラスの最大画素値の間に固定しきい値を設定すれば，誤りなしに容易にシンボル判定が可能である．
+
+\subsection{中空間ISI}
+図1(c)は，空間ISIが中程度のときの受信画素値分布の概略図を示す．破線は青セルクラスと黒セルクラスの画素値分布を示す．黒セルの最大画素値が青セルの最小画素値よりも高いため，青セルクラスと黒セルクラスは部分的に重なっている．このため，固定しきい値を用いて誤りなしにシンボル判定を行うのは困難である．しかしながら，実線は各$3 \times 3$セルパターンに分類された画素値分布を示している．中央セルを除いて外側8セルパターンが同一であるクラスの対は完全に分離されている．セルパターンが各$3 \times 3$セル内の8セルパターンごとに分類できれば，中央セルに対して最適なしきい値を適応的に設定することが可能となる．しかしながら，外側8セルパターンは事前には不明である．本研究では，青セルおよび黒セルクラスに対する従来の固定しきい値を用いて8セルパターンを推定する．固定しきい値によって8セルパターンが大まかに推定された場合でも，そのパターンは適応しきい値処理に寄与する．パターン推定の後，各中央セルに対して最適なしきい値が推定されたパターンに基づいて適応的に設定される．
+
+\subsection{高空間ISI}
+図1(d)は，空間ISIが高いときの受信画素値分布の概略図を示す．各$3 \times 3$セルパターンに分類された場合でも，外側8セルパターンが同一であるクラスの対の画素値分布は部分的に重なっている．各クラス対において，黒セルの最大画素値が青セルの最小画素値よりも高い．各中央セルに対して最適しきい値を適応的に設定したとしても，誤りなしにシンボル判定を行うのは困難である．適応しきい値処理により正確にシンボル判定を行うためには，さらに外側の16セルパターンからの空間ISIを加味する必要がある．
+
+\subsection{適応閾値アルゴリズム}
+図1(e)は，スマートフォン画面送信機から屋内カメラ受信機への送信手順を示す．前もってプリアンブルとして4枚の$n \times n$セルの既知画像が送信された後，$n \times n$セルの未知画像がデータとして連続的に送信される．図1(f)は，適応しきい値処理アルゴリズムによるシンボル判定手順を示す．
+まず，4枚の既知画像が各$3 \times 3$セルパターンに分類される．すべてのセルパターンに対する固定しきい値に加えて，各$3 \times 3$セルパターンにおける中央セルに対する適応しきい値が決定される．次に，未知画像がデータ部において固定しきい値によって各パターンに分類される．最後に，各パターンに分類された未知画像に対して，中央セルのシンボル判定が適応しきい値処理によって行われる．
+
+\section{青色適応閾値処理に基づくシンボル誤り率}
+\subsection{実験条件}
+空間分割多重光カメラ通信（SDM-OCC: Space-Division-Multiplexing Optical Camera Communication）のシンボル誤り率（SER: Symbol Error Rate）は，蛍光灯下において伝送距離3.5メートルで測定された．表1に実験条件を示す．送信機としては，スマートフォンに内蔵された有機発光ダイオード（OLED: Organic Light Emitting Diode）画面が用いられる．各画像は画面から毎秒30フレーム（fps: frames per second）で送信され，カメラで毎秒60フレームで受信される．各画像のサイズは600×600ピクセルである．1画像あたりのセル数は，$50 \times 50$セル（75キロシンボル毎秒）から$85 \times 85$セル（216.75キロシンボル毎秒）まで変化させる．変調方式にはオンオフ変調（OOK: On-Off Keying）が用いられ，青色セルはシンボル``1''，黒セルはシンボル``0'''に対応する．
+
+\subsection{実験結果}
+図2は，擬似ランダム2値系列15（PRBS15: Pseudo-Random Binary Sequence 15）を用いて測定されたSERを示しており，$SER = 10^{-6}$は誤りなし伝送を意味する．適応しきい値処理によるSERは，固定しきい値処理によるものと比較される．青色の輝度が255および127のとき，適応しきい値処理はそれぞれ$75 \times 75$セル（168.75キロシンボル毎秒）および$60 \times 60$セル（108キロシンボル毎秒）まで誤りなし伝送を達成する（図2(a)，(b)参照）．青色の輝度が111に低下した場合でも，適応しきい値処理は$50 \times 50$セル（75キロシンボル毎秒）まで誤りなし伝送を達成する（図2(c)参照）．
+
+\section{結論}
+本研究では，スマートフォンの有機発光ダイオード（OLED: Organic Light Emitting Diode）画面送信機と屋内カメラ受信機を用いた空間分割多重光カメラ通信（SDM-OCC: Space-Division-Multiplexing Optical Camera Communication）を検討した．青色適応しきい値処理は，各$3 \times 3$セルにおいて隣接する外側の8セルパターンに基づき，中央セルに対して最適なしきい値を割り当てる．外側の8セルパターンは従来の固定しきい値によって粗く推定されるが，このパターンは適応しきい値処理において大きく寄与する．青色輝度111において，75キロシンボル毎秒（$50 \times 50$セル）が達成された．
+
+\end{document}
