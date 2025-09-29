@@ -1,0 +1,214 @@
+\documentclass[a4j,10pt]{jarticle}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[deluxe]{otf}
+\usepackage{fancyhdr}
+\usepackage[dvipdfmx, colorlinks=false, pdfborder={0 0 0}, bookmarks=true, bookmarksnumbered=true]{hyperref}
+\usepackage{pxjahyper} % 日本語しおり対応
+\usepackage[top=20truemm,bottom=20truemm,left=20truemm,right=20truemm]{geometry}
+\usepackage{titlesec}
+\usepackage{hanging}
+\usepackage{calc}
+\usepackage{appendix}
+\usepackage{caption}
+
+% ソースコードを載せる場合はコメントアウト
+% jlisting.styファイル必要
+% \usepackage{listings,jlisting}
+% \lstset{
+%     basicstyle=\ttfamily,
+%     breaklines=true, % 自動改行を有効にする
+%     columns=fullflexible,
+%     xleftmargin=46pt
+% }
+% \renewcommand{\lstlistingname}{ソースコード}
+
+
+% ==============================
+\newcommand{\fixedwidthsection}[1]{\makebox[1em][r]{#1}}
+\newcommand{\fixedwidthsubsection}[1]{\makebox[1em][r]{#1}}
+
+\titleformat{\section}{\normalsize\bfseries}{\fixedwidthsection{\Roman{section}.}}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\fixedwidthsubsection{\Alph{subsection}.}}{.5em}{}
+
+\makeatletter
+% section(番号の後.入れる，文字サイズをnormalsizeに変更)
+\renewcommand\thesection{\arabic{section}.}
+\renewcommand\thesubsection{\thesection\alph{subsection}.}
+\renewcommand\thesubsubsection{\thesubsection\arabic{subsubsection}.}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}
+  {2.3ex \@plus.2ex}
+  {\normalfont\normalsize\bfseries}} 
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+% maketitle(文字サイズlargeに変更)
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\large \@title \par} %
+    \vskip 1em
+    {\normalsize
+      \lineskip .5em
+      \begin{tabular}[t]{c}
+        \@author
+      \end{tabular}\par}%
+    \vskip 1em
+    {\normalsize \@date}%
+  \end{center}%
+}
+\makeatother
+
+% ページスタイルをfancyに設定
+\pagestyle{fancy}
+\fancyhf{} % ヘッダーとフッターをクリア
+ 
+% ヘッダ，フッダの設定
+\fancyhead[R]{\fontsize{10}{12}\selectfont \textbf{\japanesetitle}}
+\fancyfoot[C]{\thepage}
+
+% ぶら下げインデント
+\newcommand{\hang}[1]{
+    \setlength{\labelwidth}{\widthof{\textbf{#1 }}}
+    \hangindent=\labelwidth
+    \hangafter=1
+    \noindent\textbf{#1}
+}
+% ==============================
+\graphicspath{{./pdf/}}
+
+\newcommand{\englishtitle}{Compensating Image Overlay QPSK Modulation by Dual Camera for Rolling Shutter-Based Screen Camera Communication}
+\newcommand{\japanesetitle}{RSを用いたスクリーンカメラ通信のための画像重畳QPSKのデュアルカメラによる補償}
+\title{\englishtitle \\ \japanesetitle}
+
+\author{H.\,Ohtani, W.\,Chujo and K.\,Kobayashi}
+\date{}
+
+% ==============================
+
+\setcounter{section}{-1}	% アブスト用に0から開始
+
+\begin{document}
+\maketitle
+
+\hspace{10cm}
+\begin{tabular}{ll}
+	日付   & \the\year.\the\month.\the\day \\
+	学籍番号 & 2481018                       \\
+	名前   & 関本 大介                         \\
+\end{tabular}
+\vspace{1cm}
+
+\def\baselinestretch{0.1}
+\normalsize
+
+\section{Abstract}
+走査型シャッタ（RS）方式スクリーンカメラ通信（SCC: Screen Camera Communication）は，データレートを向上させるために研究されてきた．RS方式SCCにおける変調方式の中で，位相偏移変調（PSK: Phase Shift Keying）は$M$進変調に最も適している．しかしながら，PSKは画像重畳スクリーン上の画素値変動に対して脆弱である．PSK変調の画像重畳による劣化をデュアルカメラにより補償する手法が提案されている．本研究では，デュアルカメラを用いた直交位相偏移変調（QPSK: Quadrature PSK）方式に対する補償手法の有効性を示すため，重畳標準画像の種類および露光時間とシンボル長の比を変化させる．デュアルカメラを用いた補償手法により，QPSK変調のコンスタレーションポイントの平均二乗誤差を，重畳画像の難易度に依存せず，ほぼ一定の値に抑制することが可能であることを示す．
+
+\section{序論}
+走査型シャッタ（RS: Rolling Shutter）方式光カメラ通信（OCC: Optical Camera Communication）は，照明器具を用いてシンボルレートを高めるために有効である[1]．RS方式OCCは照明器具に限定されず，液晶ディスプレイ（LCD: Liquid Crystal Display）を用いたスクリーンカメラ通信（SCC: Screen Camera Communication）へと拡張される．バックライトLEDとスマートフォンRSカメラを用いたLCDによるRS方式SCCが研究されている[2]–[4]．RS方式SCCは単純なバックライトLED変調であるため，人間の目に知覚されない高速な輝度変調を実現できる．
+
+文献[2]では，シンボルごとに画面輝度を一定に保てる反転4パルス位置変調（I-4PPM: Inverted Four Pulse Position Modulation）を用いている．I-4PPMシンボルは4つのスロットから構成され，1つのスロットのみが``OFF''となる．I-4PPMは変調に位相情報を用いないため，シンボル判定が比較的容易である．I-4PPMは他の変調方式に比べて重畳画像の影響を受けにくい．しかしながら，スロット長がRSカメラの露光時間によって制限されるため，多値I-PPMを実現しビットレートを向上させることは困難である．
+一方，文献[3]では，同様にシンボルごとに画面輝度を一定に保てる位相偏移変調（PSK: Phase Shift Keying）を用いている．RSカメラの露光時間によってシンボル長が制限される場合でも，多値PSKが実現可能である．しかしながら，PSKは位相情報を使用するため，I-4PPMに比べてシンボル判定が困難である．また，PSKは重畳画像に対して脆弱である．この脆弱性を克服するために，異なる露光時間で2種類の画像を撮影するデュアルカメラが使用される．一方は重畳画像のみ，もう一方はPSK変調と重畳画像を含む合成画像である．合成画像から重畳画像を除去することでPSK変調を復元可能である．デュアルカメラを用いたこの補償手法の概念およびデータレートなどの結果は文献[3]に示されている．しかしながら，補償手法の詳細およびデュアルカメラによる通信品質の違いは示されていない．
+
+本研究では，RS方式SCCにおけるPSK変調の画像重畳劣化を補償するために，デュアルカメラを用いた補償手法を実証する．標準重畳画像の種類[5]および露光時間とシンボル長の比率を変更して，直交位相偏移変調（QPSK: Quadrature PSK）のコンスタレーションポイントをシミュレーションおよび実験により評価する．
+
+シミュレーションでは，QPSK変調に対して異なる種類の標準画像を重ね合わせ，露光時間とシンボル長の比を変化させる．重畳画像を含むバックライトQPSK変調を撮影したRSカメラ画像は，重畳画像のみを撮影した別のRSカメラ画像により補償される．デュアルカメラを用いた補償手法の有効性を数値解析によって明らかにする．
+
+一方，実験では，シミュレーションと同じ重畳画像を用いて，デュアルカメラを用いた補償手法の有用性を検証する．市販のRSカメラを実験に用いる．このカメラは露光時間を直接調整できないため，カメラの露出値を調整することで露光時間を変更した．
+
+本論文の構成は以下の通りである．第II章では，デュアルカメラによる補償手法のシミュレーションモデルを述べる．第III章A，B，C節では，RSカメラの長・短露光時間およびコンスタレーション図のシミュレーション結果を示す．第IV章では実験仕様を述べ，第V章A，B，C節では，RSカメラの長・短露光時間およびコンスタレーション図の実験結果を示す．第VI章では，結論と今後の課題をまとめる．
+
+\section{シミュレーションモデル}
+
+画像重畳PSK変調の補償の原理は，文献[3]に基づく．図1はデュアルカメラの構成を示す．RS方式SCCは，送信機としてバックライトLEDを備えた画像重畳LCD，受信機として異なる露光時間を有するデュアルRSカメラから構成される．
+
+LCD上の重畳画像の画素値を$p_{k,l}$とする．ここで，$k = 0, \ldots, 1919$，$l = 0, \ldots, 1079$であり，これはフルHD画面に対応する．RSカメラのサンプリング間隔を$T$とする．PSKのシンボル長は$T_s = 40T$と表される．デュアルRSカメラの短露光時間と長露光時間はそれぞれ$T_e = 1T, 10T, 20T$および$T_e = 540T$である．バックライトLEDは直流バイアス$b$とPSKシンボル$a_1, a_2$により変調される．変調されたバックライトLEDの画素値$S(t)$は以下で表される：
+%
+\begin{equation*}S\left(t\right)=b_{0}+a_{i}\cos\frac{2\pi}{T_{s}}t-a_{q}\sin\frac{2\pi}{T_{s}}t. \tag{1}\end{equation*}
+
+一方，RSカメラはサンプリング間隔$T$で画像を撮影するため，RSカメラの画素値$P_{k,l}$は以下で表される：
+%
+\begin{equation*}P\left(k,\ l\right)=\int_{0}^{T}p\left(k,\ l\right)S\left(t-lT_{px}\right)dt, \tag{2}\end{equation*}
+%
+ここで，$T_e$はRSカメラの露光時間，$l$はサンプリング方向の画素数である．
+
+露光時間が短い場合，RSカメラの画素値$P_{short}(k,l)$は次式で与えられる：
+%
+\begin{align*} 
+& P_{{short }}(k, l)=\int_0^{T_{{short }}} p(k, l)\left\{b_0+a_i \cos \frac{2 \pi}{T_s}\left(t-l T_{p x}\right.\right. \\
+& \left.\quad-a_q \sin \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right\} d t \\
+& \quad \cong p(k, l)\left[T_{{short }} b_0+\int_0^{T_{{short }}}\left\{a_i \cos \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right.\right. \\
+& \left.\left.\quad-a_q \sin \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right\} d t\right] \quad\left(T_{{short }}\lt T_s\right)
+. \tag{3}\end{align*}
+
+ここでは，重畳画像$p_{k,l}$とバックライトLED変調$S(t)$の積が得られる．
+
+一方，露光時間が長い場合，RSカメラの画素値$P_{long}(k,l)$は次式で与えられる：
+%
+\begin{align*} & P_{{long }}(k, l)=\int_0^{T_{{long }}} p(k, l)\left\{b_0+a_i \cos \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right. \\ & \left.-a_q \sin \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right\} d t \\ & \cong T_{{long }} p(k, l) b_0 \quad\left(T_s \ll T_{{long }}\right) . \tag{4}\end{align*}
+
+すなわち，重畳画像$p_{k,l}$のみが得られる．したがって，次式によりバックライトLED変調の変動を補償できる：
+%
+\begin{align*} & \frac{P_{{short }}(k, l)}{P_{{long }}(k, l)} \cong \frac{T_{{short }}}{T_{{long }}}+\frac{1}{T_{{long }} b_0} \int_0^{T_{{short }}}\left\{a_i \cos \frac{2 \pi}{T_s}\right. \\ & \left.\left(t-l T_{p x}\right)-a_q \sin \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right\} d t . \tag{5}\end{align*}
+
+この補償により，重畳画像$p_{k,l}$が除去される．
+
+さらに，同一のPSKシンボルが$k$方向に送信されるため，$k$方向でのアンサンブル平均$P_{en}(l)$は次式で表される：
+%
+\begin{equation*}P_{en}\left(l\right)=\frac{1}{1920}\sum_{k.=0}^{1919}P\left(k,\ l\right). \tag{6}\end{equation*}
+
+補償式（5）を（6）に代入することで，次式が得られる：
+%
+\begin{align*} & \frac{P_{{en }, { short }}(l)}{P_{{en }, { long }}(l)} \cong \frac{T_{{short }}}{T_{{long }}}+\frac{1}{T_{{long }} b_0} \int_0^{T_{{short }}}\left\{a_i \cos \frac{2 \pi}{T_s}\right. \\ & \left.\left(t-l T_{p x}\right)-a_q \sin \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right\} d t . \tag{7}\end{align*}
+
+アンサンブル平均を用いることで，重畳画像を除去することが可能である．
+
+\section{シミュレーション結果}
+
+デュアルカメラを用いた画像重畳QPSKの補償手法を式(7)に基づいて検証し，重畳標準画像の種類および露光時間とシンボル長の比を変更して評価を行う．
+
+\subsection{長い露光時間のRSカメラ}
+まず，長露光時間のRSカメラが式(4)に基づいて，重畳画像の画素値を正確に取得できることを示す．
+
+図2は，重畳画像と長露光時間のRSカメラ（$T_{long} = 540T_{px}$）で撮影された画像との画素値のアンサンブル平均の比較を示す．標準画像の種類は，"ship"，"butterflies"，"stained glass"である．長露光RSカメラで撮影された画像の画素値は，重畳画像の画素値とよく一致している．露光時間$T_{long} = 540T_{px}$を長くすることで，QPSK変調は除去可能である．
+
+\subsection{短い露光時間のRSカメラ}
+
+次に，デュアルカメラによるQPSK変調の画像重畳劣化の補償を検証する．短露光RSカメラで撮影された画像は，長露光RSカメラで撮影された画像に基づいて補償される（式(7)）．
+
+図3は，短露光時間のRSカメラにおける画素値のアンサンブル平均を示す．重畳画像“ship”，“butterflies”，“stained glass”に対し，露光時間とシンボル長の比率$T_{short}/T_s = 1/40, 10/40, 20/40$を変化させて補償あり／なしの比較を行っている．
+
+補償なしの場合，平均画素値は重畳画像の影響を強く受ける．特に，“butterflies”や“stained glass”のような暗い領域を含む画像では，QPSK変調は暗い部分で著しく抑制される．一方で補償ありの場合，QPSK変調は安定し，そのレベルはほぼ一定に回復する．
+
+また，露光時間に関しては，補償なしの場合は露光時間が長くなると，シンボル間干渉（ISI: Inter-Symbol Interference）によりQPSK変調を正確に受信できなくなる．しかし補償ありの場合，QPSK変調は改善され，相関検出が可能になる．
+
+\subsection{信号点配置}
+
+デュアルカメラによる補償の効果を確認するために，コンスタレーション図を用いる．
+図4は，補償あり／なしのコンスタレーション図の比較を示す．
+
+$T_{short}/T_s = 1/40$および$10/40$の場合，補償によりコンスタレーションポイントのばらつきが改善されることが確認できる．重畳画像の難易度に関係なく，影響が除去される．
+一方で，$T_{short}/T_s = 20/40$では，補償が有効であってもばらつきの改善が困難となる．すなわち，露光時間とシンボル長の比$T_{short}/T_s$は小さい必要がある．
+
+図5は，QPSKコンスタレーションポイントの平均二乗誤差（MSE: Mean Square Error）の比較を示す．$T_{short}/T_s = 1/40$および$10/40$では，すべての重畳画像において補償によりMSEが一定値に改善されている．
+これにより，重畳画像の難易度に関係なく，デュアルカメラによるQPSK変調補償が有効であることがシミュレーションにより検証された．
+
+\section{実験諸元}
+
+シミュレーション結果の妥当性を実証するために，デュアルカメラを用いた画像重畳QPSK補償の実験を行った．QPSK変調は，プリアンブルとデータから構成される．プリアンブルは直流バイアス単体，および余弦・正弦波のサブキャリアから構成される[6][7]．
+
+
+
+\section{結論}
+\end{document}
