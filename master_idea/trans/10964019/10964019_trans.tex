@@ -1,0 +1,207 @@
+\documentclass[a4j,10pt]{jarticle}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{siunitx}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[deluxe]{otf}
+\usepackage{fancyhdr}
+\usepackage[dvipdfmx, colorlinks=false, pdfborder={0 0 0}, bookmarks=true, bookmarksnumbered=true]{hyperref}
+\usepackage{pxjahyper} % 日本語しおり対応
+\usepackage[top=20truemm,bottom=20truemm,left=20truemm,right=20truemm]{geometry}
+\usepackage{titlesec}
+\usepackage{hanging}
+\usepackage{calc}
+\usepackage{appendix}
+\usepackage{caption}
+
+% ソースコードを載せる場合はコメントアウト
+% jlisting.styファイル必要
+% \usepackage{listings,jlisting}
+% \lstset{
+%     basicstyle=\ttfamily,
+%     breaklines=true, % 自動改行を有効にする
+%     columns=fullflexible,
+%     xleftmargin=46pt
+% }
+% \renewcommand{\lstlistingname}{ソースコード}
+
+
+% ==============================
+\newcommand{\fixedwidthsection}[1]{\makebox[1em][r]{#1}}
+\newcommand{\fixedwidthsubsection}[1]{\makebox[1em][r]{#1}}
+
+\titleformat{\section}{\normalsize\bfseries}{\fixedwidthsection{\Roman{section}.}}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\fixedwidthsubsection{\Alph{subsection}.}}{.5em}{}
+
+\makeatletter
+% section(番号の後.入れる，文字サイズをnormalsizeに変更)
+\renewcommand\thesection{\arabic{section}.}
+\renewcommand\thesubsection{\thesection\alph{subsection}.}
+\renewcommand\thesubsubsection{\thesubsection\arabic{subsubsection}.}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}
+  {2.3ex \@plus.2ex}
+  {\normalfont\normalsize\bfseries}} 
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+% maketitle(文字サイズlargeに変更)
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\large \@title \par} %
+    \vskip 1em
+    {\normalsize
+      \lineskip .5em
+      \begin{tabular}[t]{c}
+        \@author
+      \end{tabular}\par}%
+    \vskip 1em
+    {\normalsize \@date}%
+  \end{center}%
+}
+\makeatother
+
+% ページスタイルをfancyに設定
+\pagestyle{fancy}
+\fancyhf{} % ヘッダーとフッターをクリア
+ 
+% ヘッダ，フッダの設定
+\fancyhead[R]{\fontsize{10}{12}\selectfont \textbf{\japanesetitle}}
+\fancyfoot[C]{\thepage}
+
+% ぶら下げインデント
+\newcommand{\hang}[1]{
+    \setlength{\labelwidth}{\widthof{\textbf{#1 }}}
+    \hangindent=\labelwidth
+    \hangafter=1
+    \noindent\textbf{#1}
+}
+% ==============================
+\graphicspath{{./pdf/}}
+
+\newcommand{\englishtitle}{Compensating Image Overlay 16QAM Using Dual Cameras for Rolling Shutter-Based Screen Camera Communication}
+\newcommand{\japanesetitle}{ローリングシャッタに基づくスクリーンカメラ通信におけるデュアルカメラを用いた画像重ね16QAMの保証}
+\title{\englishtitle \\ \japanesetitle}
+
+\author{H.\,Ohtani, W.\,Chujo and K.\,Kobayashi}
+\date{}
+
+% ==============================
+
+\setcounter{section}{-1}	% アブスト用に0から開始
+
+\begin{document}
+\maketitle
+
+\hspace{10cm}
+\begin{tabular}{ll}
+	日付   & \the\year.\the\month.\the\day \\
+	学籍番号 & 2481018                       \\
+	名前   & 関本 大介                         \\
+\end{tabular}
+\vspace{1cm}
+
+\def\baselinestretch{0.1}
+\normalsize
+
+\section{Abstract}
+LEDバックライト変調を備えた小型ディスプレイと屋内ローリングシャッタカメラから構成される画像オーバレイ上りリンクスクリーンカメラ通信が研究されている．先行研究では，デュアルカメラを用いてオーバレイ画像の画素値を補償することにより画像オーバレイQPSK（Quadrature Phase Shift Keying）が達成された．しかし，補償後であっても画素値のばらつきが残存し，高次のM進変調の実現は困難であった．本研究では，オーバレイ画像とバックライト変調の両方を考慮した補償手法を提案する．デュアルカメラを用いた画像オーバレイ16QAM（Quadrature Amplitude Modulation）について，星座図，誤差ベクトル振幅（EVM: Error Vector Magnitude），およびビット誤り率（BER: Bit Error Rate）を実験的に評価する
+
+\section{序論}
+人間の目には知覚されない高速なスクリーンカメラ通信（SCC: Screen Camera Communications）として，バックライトLEDを用いたディスプレイを送信機とし，ローリングシャッタ（RS: Rolling Shutter）カメラを受信機とする方式が研究されている[1, 2, 3]．文献[1]では，RSに基づくSCC（RS-SCC: Rolling Shutter-based SCC）を反転4パルス位置変調（I-4PPM: Inverted 4 Pulse Position Modulation）を用いて評価しており，これはスクリーンの平均輝度を一定に保つ．しかし，I-PPMでは，RSカメラの露光時間が制限されているためにシンボル長を短縮できない．そのため，M進変調を用いてビットレートを増加させることは困難である．さらに，文献[3]ではオンオフキーイング（OOK: On-Off Keying）を用いたRS-SCCを評価している．OOKはスクリーンの平均輝度を一定に保たないため，オーバレイ画像の影響を低減するためにニューラルネットワーク処理が使用されている．
+
+一方，文献[2]では位相偏移変調（PSK: Phase Shift Keying）を用いたRS-SCCを評価しており，これも平均輝度を一定に保つ．オーバレイ画像の画素値を補償するために，異なる露光時間を持つデュアルカメラを用いてバックライト変調とオーバレイ画像を分離している．しかし，M進PSKは直交位相偏移変調（QPSK: Quadrature PSK）に制限され，デュアルカメラを用いたオーバレイ画像補償手法の詳細は文献中で明らかにされていない．
+
+先行研究においては，オーバレイ画像が存在しない光カメラ通信において単一カメラを用いて16直交振幅変調（16QAM: 16 Quadrature Amplitude Modulation）が達成されている[4]．補償手法の詳細を明らかにするために，我々は画像オーバレイQPSKに関して星座図および誤差ベクトル振幅（EVM: Error Vector Magnitude）を評価し，デュアルカメラを用いたオーバレイ画像補償の有効性を示した[5]．しかし，補償後であってもオーバレイ画像に起因する振幅および位相の変動が依然として存在し，高次のM進PSKやQAMを達成することは困難であった．
+
+本研究では，デュアルカメラを用いたオーバレイ画像補償を改良する．画像オーバレイ16QAMを実現するために，オーバレイ画像とバックライト変調の両方を考慮したガンマ補正を新たに導入する．オーバレイ画像のみを考慮した補償および単一カメラを用いた場合と比較して，オーバレイ画像とバックライト変調の両方を考慮したガンマ補正に基づく補償を検討する．画像オーバレイ16QAMについて，振幅および位相特性，星座図，EVM，およびビット誤り率（BER: Bit Error Rate）を実験的に評価する．
+
+\section{デュアルカメラを用いた重ねた画像補償モデル}
+図1に，オーバレイ画像補償のためのデュアルカメラを用いたRS-OCC（Rolling Shutter-based Optical Camera Communication）の構成を示す．送信機は小型液晶ディスプレイ（LCD: Liquid Crystal Display）のバックライトLEDである．送信側はLCD画面を表示しながらバックライトLEDを用いてデータを送信できる．受信機は，オーバレイ画像補償のために異なる露光時間を持つ2台のRSカメラである．
+
+2台のカメラは露光時間以外は同一である．
+
+LCD画面上のオーバレイ画像の画素値を$p(k,l)$とする．フルハイビジョン（HD）RSカメラの水平画素数および垂直画素数はそれぞれ$k = 0, \ldots ,1919$，$l = 0, \ldots ,1079$である．一方，RSカメラのサンプリング間隔を$T_{px}$，変調信号のシンボル長を$T_s$，RSカメラの短い露光時間を$T_{\text{short}}$，長い露光時間を$T_{\text{long}}$とする．
+変調信号$S(t)$は次式で表される：
+%
+\begin{equation*} S(t)=b_0+a_i \cos \frac{2 \pi}{T_s} t-a_q \sin \frac{2 \pi}{T_s} t,\tag{1}\end{equation*}
+%
+ここで，バイアスは$b_0$，シンボルは$(a_i, a_q)$である．RSカメラで受信される画素値$P(k,l)$は$T_{px}$ごとにサンプリングされ，次式で表される：
+%
+\begin{equation*} P(k,l)= \int_{0}^{T}p(k,l)S(t-lT_{px})dt,\tag{2}\end{equation*}
+%
+ここで$T$はRSカメラの露光時間，$l$はサンプル画素番号である．
+
+RSカメラの露光時間が短い場合，短露光RSカメラでの受信画素値$P_{\text{short}}(k,l)$は次式で表される：
+%
+\begin{align*} & P_{{short}}(k, l)=\left[\int_{0}^{T_{{short}}} p (k, l) \left\{b_0+a_i \cos \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right.\right. \\ & \left.\left.-a_q \sin \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right\} d t\right]^{\gamma_{{short}}(p, S)} \\ & \cong\left[p (k, l) \left[T_{{short}}b_0+\int_0^{T_{{short}}}\left\{a_i \cos \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right.\right.\right. \\ & \left.\left.\left.-a_q \sin \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right\} d t\right]\right]^{\gamma_{{short}}(p, S)} \quad\left(T_{{short}} < T_s\right),\tag{3}\end{align*}
+%
+ここで$\gamma_{\text{short}}(p,S)$はRSカメラの露光時間が短い場合のガンマ係数である．この係数は，オーバレイ画像の画素値$p(k,l)$とバックライト変調信号$S(t)$の両方を考慮する必要があることを示す．
+
+露光時間$T_{\text{short}}$がシンボル長$T_s$より短いため，短露光時間のRSカメラはオーバレイ画像の画素値$p(k,l)$とバックライト変調信号$S(t)$の両方を受信する．
+
+一方，RSカメラの露光時間が長い場合，長露光RSカメラでの受信画素値$P_{\text{long}}(k,l)$は次式で表される：
+%
+\begin{align*} & P_{{long}}(k, l)=\left[\int_{0}^{T_{{long}}}p(k,l)\left\{b_0+a_i \cos \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right.\right. \\ & \left.\left.-a_q \sin \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right\} d t\right]^{\gamma_{{long}}(p)}\quad\left(T_{{long}}\gg T_s\right),\tag{4}\end{align*}
+%
+
+ここで$\gamma_{\text{long}}(p)$はRSカメラの露光時間が長い場合のガンマ係数である．$T_{\text{long}}$がシンボル長$T_s$より十分長い場合，$T_{\text{long}} \approx nT_s$（$n$は整数）と近似でき，このとき$S(t) \approx b_0$となる．したがって式(4)は次式で近似される：
+%
+\begin{equation*} P_{{long}}(k, l) \cong\left\{p(k, l) T_{{long}} b_0\right\}^{\gamma_{{long}}(p)} \quad\left(T_{{long}} \approx n T_s\right).\tag{5}\end{equation*}
+%
+すなわち，バックライト変調信号$S(t)$は定数値$b_0$となり，オーバレイ画像の画素値$p(k,l)$のみが受信される．
+
+式(3)および式(5)から，短露光および長露光RSカメラの受信画素値の比は次式で与えられる：
+%
+\begin{align*}& \frac{P_{{short}}(k, l) / p(k, l)^{\gamma_{{short}}(p, S)}}{P_{{long}}(k, l) / p(k, l)^{\gamma_{{long}}(p)}}=\left[T_{{short}} b_0+\int_0^{T_{{short}}}\left\{a_i\right.\right.\\ & \left.\left.\cos \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)-a_q \sin \frac{2 \pi}{T_s}\left(t-l T_{p x}\right)\right\} d t\right]^{\gamma_{s h o r t}(p, S)} \\ & /\left(T_{{long}} b_0\right)^{\gamma_{long}(p)}.\tag{6}\end{align*}
+%
+式(6)より，長露光および短露光RSカメラのガンマ係数$\gamma_{\text{long}}(p)$および$\gamma_{\text{short}}(p,S)$が既知であれば，オーバレイ画像の画素値$p(k,l)$を除去することができる．特に短露光RSカメラにおけるガンマ補正は，オーバレイ画像の画素値$p(k,l)$とバックライト変調信号$S(t)$の両方を考慮する必要がある．実験では，単一カメラのみの場合や，オーバレイ画像のみを考慮した短露光RSカメラのガンマ係数$\gamma_{\text{short}}(p)$も比較対象として評価する．この場合，式(6)の$\gamma_{\text{short}}(p,S)$は$\gamma_{\text{short}}(p)$に置き換えられる．
+
+さらに，RSカメラは水平方向$k$において同一データを受信する（図1参照）．画像の$l$方向における$k=0$から$1919$までの集合平均値$P_{\text{en}}(l)$は次式で表される：
+%
+\begin{equation*} P_{e n}(l)=\frac{1}{1920} {\sum}_{k=0}^{1919} P(k, l). \tag{7}\end{equation*}
+%
+この集合平均値も式(6)によるオーバレイ画像補償に利用可能である．
+
+\section{デュアルカメラを用いた重ねた画像補償の手順}
+
+ガンマ係数$\gamma_{\text{long}}(p)$，$\gamma_{\text{short}}(p,S)$，および$\gamma_{\text{short}}(p)$はあらかじめ測定された．図2(a)に，LCD画面上に白色画像を表示し，そのグレースケール画素値を変化させ，距離1.9メートルに配置したRSカメラで露光時間$T_{\text{long}}$において受信したときに得られたガンマ係数$\gamma_{\text{long}}(p)$を示す．$\gamma_{\text{short}}(p,S)$の場合，図2(c)に示すように正規化されたバックライト変調信号$S(t)$に従って白色画像の画素値が変化させられる．一方，$\gamma_{\text{short}}(p)$の場合，変調信号$S(t)$は図2(b)に示すようにバイアス$b_0$のみに設定される．
+図3に，デュアルカメラを用いたオーバレイ画像補償の手順を示す．まず，$\gamma_{\text{long}}(p)$を用いて長露光RSカメラに対してガンマ補正を行い，オーバレイ画像の画素値$p(k,l)$を取得する．次に，$\gamma_{\text{short}}(p,S)$を用いて，オーバレイ画像の画素値$p(k,l)$と短露光RSカメラの画素値$P_{\text{short}}(k,l)$からバックライト変調信号$S(t)$を得ることができる．補償による計算量の増加は小さい．これは，あらかじめ測定されたガンマ係数をルックアップテーブルとして用いるためである．長露光および短露光RSカメラに対するガンマ補正のために必要なルックアップテーブルとの乗算回数はそれぞれ1080回である．最後に，復調されたシンボルと送信シンボル$(a_i, a_q)$との相関に基づいてシンボルを判定する．
+
+\section{16QAM実験}
+\subsection{実験パラメータ}
+表IにLCD送信機とRSカメラ受信機の仕様を示す．デュアルカメラは同一のRSカメラであり，それぞれの露光時間$T_{\text{short}}$および$T_{\text{long}}$はそれぞれ約594.4 µsと16.7 msと推定される．バックライトLED変調はビットレート1682 bit/sの16QAMである．
+
+図4に3種類の標準的な画像（“ship”，“stained glass”，“butterflies”[6]）と，オーバレイ画像として使用されたそれらの集合平均値$P_{\text{en}}(l)$を示す．画像”ship”は高い画素値を持ち，変化は緩やかである．一方，“stained glass”および”butterflies”の画像は低い画素値を持ち，変化が速い．
+
+\subsection{16QAM波形}
+$p(k,l)$と$S(t)$の両方を考慮したガンマ補正と，$p(k,l)$のみを考慮した補償，および単一カメラのみを比較し，オーバレイ画像補償による16QAM波形の改善を検証した．図5に，オーバレイ画像”ship”，“stained glass”，“butterflies”に対する典型的な16QAM波形例を示す．比較のため，緑線で理想的な送信波形も併せて示してある．
+
+単一カメラのみと比較すると，$p(k,l)$のみを考慮したデュアルカメラ補償は16QAMの位相を改善するが振幅は改善しない．一方，$p(k,l)$と$S(t)$の両方を考慮した補償は，16QAMの位相と振幅の両方を改善する．特に，低い画素値で急速に変化する”stained glass”および”butterflies”においては，$p(k,l)$と$S(t)$の両方を考慮した補償により振幅が改善される
+
+\subsection{16QAM信号点配置}
+図6に，標準画像”ship”，“stained glass”，“butterflies”をオーバレイした場合の16QAM星座図を示す．実線は各シンボルの範囲を示す．
+$p(k,l)$のみを考慮した補償でも，単一カメラより星座図を改善できる．しかし，図6(b)および(c)に示すように，“stained glass”および”butterflies”の画像では振幅変動が依然として残る．一方，$p(k,l)$と$S(t)$の両方を考慮した補償では，振幅変動が抑制されるため星座図がさらに改善される．
+
+\subsection{16QAM EVMとBER}
+
+図7(a)に，“ship”，“stained glass”，“butterflies”をオーバレイした場合の16QAM EVMを示す．低い画素値で急速に変化する”stained glass”および”butterflies”に対して，$p(k,l)$と$S(t)$の両方を考慮した補償はEVMの低減に有効である．さらに，図7(b)に16QAM BERを示す．低い画素値で急速に変化する”stained glass”および”butterflies”に対しても，$p(k,l)$と$S(t)$の両方を考慮した補償のみがBERを低減できた．提案補償法を用いた場合，“stained glass”および”butterflies”の画像に対するBERはそれぞれ$1.7 \times 10^{-3}$および$3.6 \times 10^{-3}$に低減された．
+EVMおよびBERの結果は，オーバレイ画像とバックライト変調の両方を考慮した補償が，画像オーバレイ16QAMに有効であることを示している．
+
+\section{結論}
+本研究では，デュアルカメラを用いた16QAM RS-SCC（Rolling Shutter-based Screen Camera Communication）におけるオーバレイ画像補償を検討した．補償手法はオーバレイ画像とバックライト変調の両方を考慮するものであり，オーバレイ画像のみを考慮した補償および単一カメラの場合と比較した．画像オーバレイ16QAMに対して，波形，星座図，EVM（Error Vector Magnitude），およびBER（Bit Error Rate）を測定した．提案手法により，16QAMの位相と振幅の両方を改善できた．特に，低い画素値かつ急速に変化する画像に対して有効であった．
+
+ビットレートは1682 bit/sに増加し，BERは$4 \times 10^{-3}$未満に低減された．16QAMのシンボル長は2378 µsであった．一方，I-2PPMおよびI-4PPMのシンボル長はそれぞれ1190 µsおよび2380 µsであり，同じ840 bit/sが達成されていた．16QAMのシンボル長はI-PPMより長いものの，M進変調を用いることでI-PPMの2倍のビットレートを達成できた．
+
+しかし，64QAMを実現するためには，さらなる補償精度が必要である．ガンマ係数はグレースケール画像ではなくRGBなど各色ごとに補償する必要がある．さらに，集合平均ではなく，各画素値を適応的に補償することが求められる．
+
+\end{document}

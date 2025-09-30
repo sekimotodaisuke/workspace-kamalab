@@ -1,0 +1,189 @@
+\documentclass[a4j,10pt]{jarticle}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{siunitx}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[deluxe]{otf}
+\usepackage{fancyhdr}
+\usepackage[dvipdfmx, colorlinks=false, pdfborder={0 0 0}, bookmarks=true, bookmarksnumbered=true]{hyperref}
+\usepackage{pxjahyper} % 日本語しおり対応
+\usepackage[top=20truemm,bottom=20truemm,left=20truemm,right=20truemm]{geometry}
+\usepackage{titlesec}
+\usepackage{hanging}
+\usepackage{calc}
+\usepackage{appendix}
+\usepackage{caption}
+
+% ソースコードを載せる場合はコメントアウト
+% jlisting.styファイル必要
+% \usepackage{listings,jlisting}
+% \lstset{
+%     basicstyle=\ttfamily,
+%     breaklines=true, % 自動改行を有効にする
+%     columns=fullflexible,
+%     xleftmargin=46pt
+% }
+% \renewcommand{\lstlistingname}{ソースコード}
+
+
+% ==============================
+\newcommand{\fixedwidthsection}[1]{\makebox[1em][r]{#1}}
+\newcommand{\fixedwidthsubsection}[1]{\makebox[1em][r]{#1}}
+
+\titleformat{\section}{\normalsize\bfseries}{\fixedwidthsection{\Roman{section}.}}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\fixedwidthsubsection{\Alph{subsection}.}}{.5em}{}
+
+\makeatletter
+% section(番号の後.入れる，文字サイズをnormalsizeに変更)
+\renewcommand\thesection{\arabic{section}.}
+\renewcommand\thesubsection{\thesection\alph{subsection}.}
+\renewcommand\thesubsubsection{\thesubsection\arabic{subsubsection}.}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}
+  {2.3ex \@plus.2ex}
+  {\normalfont\normalsize\bfseries}} 
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+% maketitle(文字サイズlargeに変更)
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\large \@title \par} %
+    \vskip 1em
+    {\normalsize
+      \lineskip .5em
+      \begin{tabular}[t]{c}
+        \@author
+      \end{tabular}\par}%
+    \vskip 1em
+    {\normalsize \@date}%
+  \end{center}%
+}
+\makeatother
+
+% ページスタイルをfancyに設定
+\pagestyle{fancy}
+\fancyhf{} % ヘッダーとフッターをクリア
+ 
+% ヘッダ，フッダの設定
+\fancyhead[R]{\fontsize{10}{12}\selectfont \textbf{\japanesetitle}}
+\fancyfoot[C]{\thepage}
+
+% ぶら下げインデント
+\newcommand{\hang}[1]{
+    \setlength{\labelwidth}{\widthof{\textbf{#1 }}}
+    \hangindent=\labelwidth
+    \hangafter=1
+    \noindent\textbf{#1}
+}
+% ==============================
+\graphicspath{{./pdf/}}
+
+\newcommand{\englishtitle}{Image Overlay Properties of I-PPM and VPPM Schemes for Rolling Shutter Camera-Based Uplink Screen Camera Communication}
+\newcommand{\japanesetitle}{ローリングシャッタカメラを用いた上りスクリーンカメラ通信におけるIPPM及びVPPM方式の画像重ね特性}
+\title{\englishtitle \\ \japanesetitle}
+
+\author{H.\,Ohtani, W.\,Chujo, K.\,Takayanagi, S.\,Kawaguchi, H.\,Funabashi and K.\,Kobayashi}
+\date{}
+
+% ==============================
+
+\setcounter{section}{-1}	% アブスト用に0から開始
+
+\begin{document}
+\maketitle
+
+\hspace{10cm}
+\begin{tabular}{ll}
+	日付   & \the\year.\the\month.\the\day \\
+	学籍番号 & 2481018                       \\
+	名前   & 関本 大介                         \\
+\end{tabular}
+\vspace{1cm}
+
+\def\baselinestretch{0.1}
+\normalsize
+
+\section{Abstract}
+スクリーンカメラ通信（SCC: Screen Camera Communication）のデータレートを向上させるために，ローリングシャッターカメラを用いたSCC（RS-SCC: Rolling Shutter Camera-based SCC）が研究されてきた．変調方式の中で，逆パルス位置変調（I-PPM: Inverse Pulse Position Modulation）はスクリーン輝度を一定に維持する最も単純な方式である．しかし，I-PPMの画像オーバーレイ特性はこれまで明らかにされていない．本研究では，小型液晶ディスプレイと望遠ローリングシャッターカメラを組み合わせたアップリンクSCCにおいて，この特性を明らかにした．I-PPMおよび可変PPM（VPPM: Variable Pulse Position Modulation）の標準オーバーレイ画像の種類をパラメータとして変更した．I-PPMとVPPMの間でシンボル誤り率を比較することにより，画像オーバーレイRS-SCCに最も適した方式を実証した．
+
+\section{序論}
+
+バックライトLEDを備えた液晶ディスプレイ（LCD: Liquid Crystal Display）とスマートフォンのローリングシャッター（RS: Rolling Shutter）カメラを用いたRS-SCCにおいては，LEDを1 kHz以上の周波数で点滅させることができる．1 kHzを超える点滅は人間の目には全く知覚されないため，RS-SCCのオーバーレイ画像品質は劣化しない．
+
+しかし，通信品質はオーバーレイ画像に依存する．実際，RS-SCCに対して異なる変調方式が提案され，実証されてきた[1, 2, 3]．方式の中で，オンオフ変調（OOK: On-Off Keying）は最も単純な方式である．しかし，視聴中に一定のスクリーン輝度を維持することがOOKでは困難である．OOK方式におけるオーバーレイ画像の影響を低減するためには，ニューラルネットワーク処理が必要である[3]．
+
+一方，位相偏移変調（PSK: Phase Shift Keying）は平均スクリーン輝度を一定に維持する．しかし，変調されたPSK信号とオーバーレイ画像を区別するために二重カメラが必要である[2, 4]．さらに，PSKではスクリーン輝度を精密に変化させるためにパルス幅変調（PWM: Pulse Width Modulation）が必要となる．
+
+方式の中で，I-PPMはスクリーン輝度を一定に維持する最も単純な方式である．しかし，I-PPMの画像オーバーレイ特性はいまだ解明されていない．文献[1]におけるI-PPMの実験結果は，オーバーレイ画像を伴わない照明器具に限定されている．
+
+本研究では，比較的長距離のアップリンクRS-SCCにおいてI-PPMおよび可変PPM（VPPM: Variable Pulse Position Modulation）方式を使用することを想定する．我々は，アップリンクSCCがスマートフォンを用いた決済などの個人認証に利用できると考える．しかし，LCDバックライトを制御するためのAPIが利用できないため，スマートフォンディスプレイを送信機として直接使用することはできない．実験においては，このAPI非対応の問題を解決するものではないが，図1に示すようにスマートフォンの代わりに4.3インチの小型LCDを使用した．システムオンチップ（SoC: System-on-a-Chip）を用いてバックライトLEDとLCD画面を個別に制御した．
+
+画像オーバーレイ特性を比較するために，10種類の異なる標準画像と白色画像を用いた．バックライトLEDはI-PPMおよびVPPM方式で一定のスクリーン輝度を維持しつつ変調され，1.9 mの距離にある望遠RSカメラで受信された．
+
+図2は，I-PPMおよびVPPMシンボルにおけるスロット構成と理論的性能を示す．I-2PPM[5]に基づくV2PPMおよびI-4PPM[1]に基づくV4PPMが，平均スクリーン輝度を一定に維持するための調光制御として追加されている．I-2PPM（2PPMと同じ），I-4PPM，I-8PPMの各シンボルはそれぞれ2，4，8スロットで構成されている．すべてのI-PPM方式は同じスロット長を有し，ただ1つのスロットが”OFF”である．VPPMにおける”OFF”スロットの長さはI-PPMの半分である．
+I-4PPMは，時間効率と光効率の両方が良好であるため，I-PPMの中で理論的に最適である．さらに，V2PPMとV4PPMはそれぞれI-2PPMとI-4PPMの光効率を改善する上位集合である．しかし，画像オーバーレイを伴うI-PPMおよびVPPMのシンボル誤り率（SER: Symbol Error Rate）特性はいまだ解明されていない．画像オーバーレイRS-SCCに対して最も適したI-PPMおよびVPPM方式を明らかにするために，RSカメラの露光時間をシミュレーションにおいて固定し，その結果を実機実験と比較した．スロット長$T_{slot}$およびオーバーレイ標準画像の種類が変更された．
+
+\section{シミュレーションによる実験}
+オーバーレイ画像による受信ピクセル値の違いを調査するために，10種類の異なる標準画像[6]および白色画像をシミュレーションした．図3(a)は，1920×1080ピクセルで構成される10種類の標準画像のうち代表的な3つの画像を示す．
+
+各画像において，画素番号$(i,j)$におけるグレースケールピクセル値を$p(i,j)$とする．ここで$j$はRSカメラのサンプリング番号を表す．RSカメラは$i$方向において同一のバックライトLEDデータを受信するため，$i=0$から1920までの画像の集合平均値$p_{\mathrm{ensemble}}(j)$は以下のように表される．
+%
+\begin{equation*} p_{ensemble}(j)= \frac{1}{1920}\sum\nolimits_{i=1}^{1920}p(i,j).\tag{1} \end{equation*}
+%
+図3(b)は，代表的な3つの画像の集合平均値を示す．画像”ship”は$j$方向においてピクセル値の変動が小さい．一方，“butterflies”および”stained glass”は，値が0に近い範囲まで大きく変動する．残りの7枚の画像は”ship”と同様にピクセル値の変動が小さい．白色画像は一定のピクセル値255を持つ．
+
+次に，バックライトLEDのオン／オフ状態をサンプリング番号$j$に対応させて$s(t)$とする．ここで，バックライトがオンのとき$s(t)=1$，オフのとき$s(t)=0$である．RSカメラの各ピクセルの露光時間を$T_{\mathrm{exposure}}$とすると，サンプリング番号$j$における露光量$E(j)$は次式で表される．
+%
+\begin{equation*} E(j)= \int\nolimits_{0}^{T_{exposure}}s(t-j)dt.\tag{2} \end{equation*}
+%
+式(1)と(2)を掛け合わせることで，RSカメラで撮影された画像の集合平均値$P_{\mathrm{ensemble}}(j)$は次式で表される．
+%
+\begin{equation*} P_{ensemble}(j)= P_{ensemble}(j)\cdot E(j),\tag{3} \end{equation*}
+%
+ここで，画像はグレースケールピクセル値で評価された．各画像のSERはI-PPMおよびVPPM方式を変更しながら計算された．図4は，スロット長$T_{\mathrm{slot}}$に対する計算されたSERを示す．ここで露光時間$T_{\mathrm{exposure}}$は実験値と比較するために19ピクセル（約1.13 ms）に設定された．計算されたシンボル数は$10^3$を超える．擬似ランダム二進数系列10（PRBS10）がランダムシンボル生成に用いられた．
+
+図4(a)は，10種類の標準画像および白色画像をそれぞれオーバーレイした場合のI-2PPMの計算SERを示す．白色画像を用いた場合であっても誤りが生じる理由は，露光時間$T_{\mathrm{exposure}}$がスロット長$T_{\mathrm{slot}}$より長いためである．画像”ship”を含む8種類の標準画像および白色画像のSERは，スロット長が10ピクセルを超えると$10^{-3}$未満である．しかし，画像”butterflies”および”stained glass”は，$T_{\mathrm{slot}}=10$において$10^{-3}$未満のSERを得ることが難しい．したがって，I-2PPM以外の変調方式については，代表的な4種類の画像（“butterflies”，“stained glass”，“ship”，白色画像）のSERを図4(b)～(e)に示す．
+
+I-2PPM，I-4PPM，I-8PPMを比較すると，“ship”および白色画像はいずれの方式でもスロット長が10ピクセルを超えるとSERが$10^{-3}$未満となる．一方，“butterflies”および”stained glass”は，すべての方式において$10^{-3}$未満のSERを得ることが難しい．I-PPMの中では，I-2PPMがより低いSERを達成する．しかし，I-2PPMの光効率は$50\%$に低下する（図2の理論性能参照）．
+
+光効率が$75\%$で同じI-4PPMとV2PPMを比較すると，I-4PPMの方がSERが安定しており，低い値を示す．同様に，光効率が$87.5\%$で同じV4PPMとI-8PPMを比較すると，I-8PPMの方がSERが安定しており，低い値を示す．
+
+VPPMにおける``OFF''スロットの長さはI-PPMの半分であるため，式(2)においてスロット``1''と``0''の間の露光量$E(j)$の差が小さくなる．これがVPPMにおけるシンボル判定を困難にしていると考えられる．しかし，I-PPMおよびVPPM間のSERの差異は，実機による実験的検証が必要である．
+
+\section{実際の端末による実験}
+
+シミュレーション結果と比較するために，10種類の標準画像および白色画像について，I-PPMおよびVPPM方式を変更しながらSERを測定した．表Iに実験仕様を示す．測定されたシンボル数は$10^3$を超える．シミュレーションと同様に，測定でもPRBS10が使用された．送信機と受信機の距離は図1(a)に示すように1.9 mとした．
+実験に使用した市販のイメージセンサは露光時間を独立に変更することができない．イメージセンサのF値は固定されているため，露光値が低いほど露光時間は短くなる．そのため，露光時間はイメージセンサの露光値を可能な限り下げることで短縮した．
+
+図5は，スロット長$T_{\mathrm{slot}}$に対する測定されたSERを示す．シミュレーション結果を示す図4(a)と同様に，図5(a)は10種類の標準画像および白色画像をそれぞれオーバーレイした場合のI-2PPMの測定SERを示す．白色画像のSERは最も低い．“ship”を含む6種類の標準画像では，$T_{\mathrm{slot}}=10$のときSERが$10^{-3}$未満である．一方，“butterflies”および”stained glass”を含む4種類の標準画像は，$T_{\mathrm{slot}}=10$において$10^{-3}$未満のSERを得ることが難しい．これらのI-2PPMに関する実験結果は，シミュレーション結果（図4(a)参照）とほぼ同じである．
+
+さらに，図4(b)～(e)のシミュレーション結果と同様に，代表的な”butterflies”，“stained glass”，“ship”，および白色画像について，I-2PPM以外の変調方式でのSERを図5(b)～(e)に示す
+
+すべてのI-PPMおよびVPPMを比較すると，白色画像および”ship”は，$T_{\mathrm{slot}}=8$または10のとき，全方式においてSERが$10^{-3}$未満となる．一方，“butterflies”および”stained glass”は，すべての方式で$10^{-3}$未満のSERを得ることが難しい．
+
+I-PPMの中では，“butterflies”および”stained glass”に対して，I-2PPMはI-4PPMおよびI-8PPMよりも低いSERを達成する．これらの実験結果はシミュレーション結果とほぼ同じである．
+
+“butterflies”におけるI-2PPMとI-4PPM方式のSERの違いを明らかにするために，RSカメラで撮影された画像の集合平均値$P_{\mathrm{ensemble}}(j)$の差異を調査した．図6(a)に示すように，赤枠で囲まれたサンプリング番号$j=60$から107までの範囲において，“butterflies”の上部の集合平均を比較した．I-2PPMおよびI-4PPMで送信されたシンボルは，それぞれ図6(c)，(d)に示す”1010”および”1110”であり，両者は同じスロット長$T_{\mathrm{slot}}$を持つ．ただし，I-2PPMのシンボル長はI-4PPMの半分である．
+
+I-2PPMでは，シンボル長が短いため，オーバーレイ画像の影響を受けにくい．そのため，“1010”というシンボルは正しく判定される．しかし，I-4PPMでは，第1スロットの集合平均が第4スロットの集合平均よりも低いため，シンボル”1110”は誤って”0111”と判定され，シンボル誤りが生じる．この結果から，シンボル長が短いほど画像の影響を受けにくいことが明らかである．
+
+一方，図5においてVPPMとI-PPMを比較すると，図5(b)のV2PPMのSERは，図5(c)のI-4PPMとほぼ同じであり，図5(d)のV4PPMのSERは，図5(e)のI-8PPMとほぼ同じである．VPPMのシンボル長は，同じ光効率を持つI-PPMよりも短い．しかし，VPPMでは”OFF”スロットと”ON”スロットの露光量の差が小さいため，低いSERを維持しながら光効率をさらに高めることは難しい．
+
+\section{結論}
+画像オーバーレイRS-SCCに対して最も適したI-PPMおよびVPPM方式を明らかにするために，I-2PPM（2PPMと同じ），V2PPM，I-4PPM，V4PPMおよびI-8PPMのSERの違いを，10種類の標準画像および白色画像を用いて，同一スロット長条件下でシミュレーションおよび実機実験により検証した．シミュレーションと実機実験の結果は，異なるオーバーレイ画像や異なるI-PPMおよびVPPM方式に対してほぼ同じであった．実験ではLCDの解像度が低かったが，画像の集合平均を用いたため，シミュレーションと実験結果の間にほとんど差は生じなかった．
+
+その結果，画像”ship”および白色画像は，すべてのI-PPMおよびVPPM方式においてSERが$10^{-3}$未満となった．一方，画像”butterflies”および”stained glass”は，いずれのI-PPMおよびVPPM方式でもSERを$10^{-3}$未満にすることが困難であった．I-PPMの中では，I-2PPMがI-4PPMよりも低いSERを達成した．これは，I-2PPMのシンボル長が短いため，オーバーレイ画像の影響を受けにくいためである．しかし，I-2PPMの光効率はI-4PPMよりも低い．
+
+一方，光効率の観点からVPPMとI-PPMを比較すると，V2PPMのSERは，光効率が同じI-4PPMとほぼ同程度に劣化した．V2PPMでは，低いSERを維持しながら光効率をさらに高めることは難しい．
+
+\end{document}

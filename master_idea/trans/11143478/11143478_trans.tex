@@ -1,0 +1,234 @@
+\documentclass[a4j,10pt]{jarticle}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{siunitx}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[deluxe]{otf}
+\usepackage{fancyhdr}
+\usepackage[dvipdfmx, colorlinks=false, pdfborder={0 0 0}, bookmarks=true, bookmarksnumbered=true]{hyperref}
+\usepackage{pxjahyper} % 日本語しおり対応
+\usepackage[top=20truemm,bottom=20truemm,left=20truemm,right=20truemm]{geometry}
+\usepackage{titlesec}
+\usepackage{hanging}
+\usepackage{calc}
+\usepackage{appendix}
+\usepackage{caption}
+
+% ソースコードを載せる場合はコメントアウト
+% jlisting.styファイル必要
+% \usepackage{listings,jlisting}
+% \lstset{
+%     basicstyle=\ttfamily,
+%     breaklines=true, % 自動改行を有効にする
+%     columns=fullflexible,
+%     xleftmargin=46pt
+% }
+% \renewcommand{\lstlistingname}{ソースコード}
+
+
+% ==============================
+\newcommand{\fixedwidthsection}[1]{\makebox[1em][r]{#1}}
+\newcommand{\fixedwidthsubsection}[1]{\makebox[1em][r]{#1}}
+
+\titleformat{\section}{\normalsize\bfseries}{\fixedwidthsection{\Roman{section}.}}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\fixedwidthsubsection{\Alph{subsection}.}}{.5em}{}
+
+\makeatletter
+% section(番号の後.入れる，文字サイズをnormalsizeに変更)
+\renewcommand\thesection{\arabic{section}.}
+\renewcommand\thesubsection{\thesection\alph{subsection}.}
+\renewcommand\thesubsubsection{\thesubsection\arabic{subsubsection}.}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}
+  {2.3ex \@plus.2ex}
+  {\normalfont\normalsize\bfseries}} 
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+% maketitle(文字サイズlargeに変更)
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\large \@title \par} %
+    \vskip 1em
+    {\normalsize
+      \lineskip .5em
+      \begin{tabular}[t]{c}
+        \@author
+      \end{tabular}\par}%
+    \vskip 1em
+    {\normalsize \@date}%
+  \end{center}%
+}
+\makeatother
+
+% ページスタイルをfancyに設定
+\pagestyle{fancy}
+\fancyhf{} % ヘッダーとフッターをクリア
+ 
+% ヘッダ，フッダの設定
+\fancyhead[R]{\fontsize{10}{12}\selectfont \textbf{\japanesetitle}}
+\fancyfoot[C]{\thepage}
+
+% ぶら下げインデント
+\newcommand{\hang}[1]{
+    \setlength{\labelwidth}{\widthof{\textbf{#1 }}}
+    \hangindent=\labelwidth
+    \hangafter=1
+    \noindent\textbf{#1}
+}
+% ==============================
+\graphicspath{{./pdf/}}
+
+\newcommand{\englishtitle}{InvisiCode: Boosting Intra-Frame Screen-Camera Communication by Breaking Through Noise Limitations}
+\newcommand{\japanesetitle}{InvisiCode: 雑音制限を突破することによるフレーム内スクリーンカメラ通信の強化}
+\title{\englishtitle \\ \japanesetitle}
+
+\author{H.\,Yu, J.\,Zhang, H.\,Du, K.\,Guo and X.\,-Y.\,Li}
+\date{}
+
+% ==============================
+
+\setcounter{section}{-1}	% アブスト用に0から開始
+
+\begin{document}
+\maketitle
+
+\hspace{10cm}
+\begin{tabular}{ll}
+	日付   & \the\year.\the\month.\the\day \\
+	学籍番号 & 2481018                       \\
+	名前   & 関本 大介                         \\
+\end{tabular}
+\vspace{1cm}
+
+\def\baselinestretch{0.1}
+\normalsize
+
+\section{Abstract}
+スクリーン・カメラ通信は，デジタル世界から符号化された補助情報を物理領域にシームレスに統合することを可能にし，ユーザがスマートフォンで写真を撮るだけでポスターなどの対象物に関する詳細情報を取得できるようにする．従来のスクリーン・カメラ通信方式（例：バーコード）は視覚的な空間を占有し，美観を損なう．フレーム間符号化方式はこれらの制約を解消するが，ビデオストリームや能動的なスクリーン表示に限定される．コンテンツを保持しつつフレーム内スクリーン・カメラ通信を実現するために，本研究ではINVISICODEを提案する．これは，知覚されない，頑健で高容量の符号化を実現するノイズ認識型手法である．まず，スクリーン・カメラノイズを定量的に解析し，中高周波離散コサイン変換（DCT）係数に予測可能なパターンを同定することで，数学的に制約されたノイズ認識型符号化を可能にする．この知見に基づき，複数の係数にデータを分散させ，知覚不能性とノイズ耐性のバランスを取る適応型符号化アルゴリズムを設計する．正確な復号を保証するために，境界検出を改善するEdge-Constraint Lossを組み込んだU2-Netを強化し，撮影画像において符号化領域を精密に特定する．実験結果は，INVISICODEがスマートフォン，タブレット，ノートPC，デスクトップモニタなど多様なスクリーン・カメラ構成において信頼性と適応性を有することを示す．本手法は1フレーム当たり784ビットのスループットを達成し，ビット誤り率（BER）を0.05未満に抑え，従来手法を大きく上回る．ユーザ調査により，本システムが知覚不能な歪みしか生じないことが確認された．コードとデモは https://github.com/haikuoY/InvisiCode にて公開している．
+
+\section{序論}
+近年，人々は電子機器を使用する際に，ワンクリックで関心のある情報を取得することにますます慣れつつある．この能力を物理世界に拡張し，街頭ポスター，車両広告，デジタルディスプレイから関連情報へ直感的な単一の操作で迅速にアクセスすることへの欲求が高まっている．スクリーン・カメラ通信（Fig. 1に示す）は，この能力を実現する最も有望な技術の一つである[16], [21], [30]．これは，表示されたポスターや画像に本質的な情報をシームレスに符号化し，ユーザが単純なキャプチャ動作で容易にコンテンツを取得できるようにする．
+
+情報を画像内に符号化して取得する最も一般的な方法は，バーコード（例：Quick Response（QR）コード，PDF417など）である．しかし，これらは貴重なスクリーンスペースを占有し，ポスターのような表示コンテンツの美的価値を損なう．一部の研究は，人間視覚系（Human Visual System: HVS）のフリッカ融合特性を利用し，連続フレーム間で画素レベルの光強度を変調することでフレーム間符号化を実現している[24], [29]．これは，人間の視覚知覚において，40–50 Hzを超える交互周波数が平均輝度としてのみ知覚されるという特性を利用している[3]．したがって，キャリアディスプレイは少なくとも50 Hzのリフレッシュレートで動作する必要があり，高リフレッシュレートスクリーンに限定される．このため，現実世界での幅広い応用展開は大きく制限されている．
+高性能スクリーンの要件を解決するために，ステガノグラフィや電子透かしに基づくフレーム内符号化方式が提案されている．しかし，従来の画像処理ベースの方式は，堅牢性を確保するために画像内の複数のテクスチャが豊富な領域に冗長に符号化することに依存しており，伝達できる全体の情報容量が著しく制限される[2], [4], [6], [7]．深層学習ベースの方式はより多くの情報を符号化できるが，画像にランダムな歪みや変形を導入する．さらに，高い計算複雑性を有するため，スマートフォンのようなリソース制約のあるデバイスへの展開には不適である[8], [14], [17]．これらの方式の根本的な制約は，厳密な理論的基盤ではなくヒューリスティクスに基づいて設計されている点にある．本質的に，スクリーン・カメラ通信は，カメラセンサとHVSの能力差を利用し，人間には知覚されないがカメラには知覚される方法で情報を符号化するものである．符号化方式は，カメラによる堅牢な復号を保証するためにスクリーン・カメラノイズの影響を克服しつつ，人間には知覚されないよう視覚的歪みを最小化しなければならない．したがって，スクリーン・カメラノイズを正確にモデル化することが，知覚されないかつ頑健な通信システムを設計するために極めて重要である．しかし，既存の方式はしばしば符号化プロセスを導く明確に定義された最適化枠組みに欠けており，性能が最適でない．
+
+幸いなことに，我々は二つの重要な観察を行った．(1) 画像の離散コサイン変換（Discrete Cosine Transform: DCT）係数はカメラとHVSの能力差と密接に相関している．(2) 外部環境ノイズ干渉下においても，DCT係数のノイズ分布は予測可能である．これらの観察に基づき，我々は定量的な数式に制約された符号化方式 INVISICODE を提案する．本方式は，中高周波DCT係数に情報を符号化し，ノイズ耐性と視覚品質の最適なバランスを達成することで，復号精度と知覚不能性の両立を実現する．ユーザ調査によってHVSへの影響が許容範囲内であることが確認されており，本方式は符号化範囲を最大化し，知覚不能性，容量，復号精度の間で最適なバランスを達成し，1フレームの符号化容量を大幅に向上させる．
+
+我々は送信機と受信機から成るINVISICODEシステムを設計した．前段で送信機の設計に重点を置いたが，受信機側での復号も容易ではない．実環境では，カメラ角度の変化，不均一な照明，複雑な背景などにより，情報を直接取得・解釈する際に重大な復号誤りが発生する．この課題に対処するため，INVISICODEはまずEdge-Constraint Lossで強化されたU2-Netモデルを用いて高精度の画像領域位置特定を行う．次に，透視変換を適用して抽出領域を標準化サイズに整列させ，復号精度と堅牢性を保証する．
+
+我々はスマートフォン，タブレット，ノートPC，デスクトップモニタを含む様々なスクリーン・カメラ構成でINVISICODEのプロトタイプを実装した．さらに，BER，スループット，スクリーン位置特定精度といった主要な指標について現実環境で広範な評価を行った．また，ユーザ調査により知覚不能性を評価し，撮影距離や角度などのパラメータも検証した．実験結果は，INVISICODEが1フレーム当たり784ビットのスループットを達成し，ビット誤り率を0.05未満に抑え，従来手法を大きく上回ることを示す．
+我々の主な貢献は以下である：
+%
+\begin{itemize}
+	\item 我々の知る限りでは初めて，スクリーン・カメラノイズの定量的解析モデルを確立し，スクリーン・カメラ通信における正確な復号を可能にした．このモデルに基づき，特定のDCT係数に情報を埋め込む新しい符号化方式を提案する．この方式は，フレーム内容量におけるテクスチャ依存型符号化方式の制約を克服し，フレーム間方式の高リフレッシュレート依存を排除し，これまでで最も高い1フレーム情報容量を達成する．
+	\item 受信機側では，Edge-Constraint Lossで強化されたU2-Netモデルを設計・実装し，復号の堅牢性を大幅に改善した．これにより，多様な撮影条件下で信頼できる情報取得が可能となり，シームレスかつユーザフレンドリーなスクリーン・カメラ通信体験を保証する．
+	\item 本方式はモニタ，ノートPC，タブレット，スマートフォンなど幅広いデバイスと互換性があり，エンドツーエンドの復号をサポートする．同一のBERにおいて既存方式の最大4倍のスループットを達成する．さらに，本方式はビデオ伝送にも拡張可能であり，60 Hzビデオにおいて56 kbpsの競合的スループットを示し，リアルタイムスクリーン・カメラ通信の有望な解決策となる．
+\end{itemize}
+
+\section{予備知識}
+\subsection{YCbCr色空間}
+INVISICODEは，視覚的歪みを最小化し，スクリーン・カメラノイズに対する頑健性を高めるためにYCbCr色空間を活用する．YCbCrはRGBカラーモデルを，Y（輝度），Cb（クロミナンス-青），Cr（クロミナンス-赤）の成分に分解する．Yチャネルに符号化を行うことで，人間の目にとって最も知覚されにくい視覚的歪みを生じ，かつスクリーンキャプチャ過程において最も高い堅牢性を示す[7]．これは，人間の目が輝度の変化を自然な照明の変化として知覚する一方で，クロミナンスの歪みは色の知覚を変化させ，センサのばらつき，JPEG圧縮，周囲光ノイズに対して脆弱であり，復号失敗を招きやすいためである．したがって，INVISICODEは視覚的影響を最小化し，ノイズや圧縮への耐性を向上させるためにYチャネルにデータを符号化する．
+
+\subsection{離散コサイン変換(DCT)}
+INVISICODEは，画像ブロックの複数の中高周波DCT係数を修正することによってデータを符号化する．DCTは画像圧縮や信号処理で広く利用されており，空間領域の画像データを周波数領域に変換し，画像のエネルギーの大部分を低周波成分に集中させる．
+正方形の画像ブロック $f$ に対するDCTは以下のように表される：
+%
+\begin{equation*} F=C \cdot f \cdot C^{T} \tag{1}\end{equation*}
+%
+ここで，$C$ はDCT変換行列，$C^T$ は$C$の転置を表す．
+
+
+INVISICODEは中高周波DCT係数にデータを符号化する．これは，HVSがこれらの成分における微小な変化に対して感度が低く，視覚的歪みを最小化できるためである．さらに，複数の中高周波DCT係数を戦略的に修正することで，符号化の影響を分散させ，知覚不能性と頑健性のバランスを取る．これらの係数を選択する理由については第III章で詳細に説明する．
+
+\section{スクリーンカメラ雑音の分析}
+スクリーン・カメラノイズの分布を理解することは，ノイズの影響を克服し，撮影画像からの頑健な復号を保証するために必要な画像修正の下限を確立するうえで不可欠である．既存研究は主としてスクリーン・カメラノイズの定性的な解析に焦点を当てている[7]–[9]が，本研究では設計を導くために詳細な定量的特性付けを提供する．
+
+\subsection{スクリーンカメラ雑音の観察}
+本研究では，セクションVI-A3で導入したデータセットからランダムに選択した1000枚の画像サブセットを用いて，以下の観察を得た．
+
+\textbf{観察1.} HVSとカメラセンサは，外部環境要因によって導入されるノイズに対して異なる感度を示し，この差異はDCT係数と密接に関連している．
+
+スクリーン・カメラチャネルにおける画素値は，周囲照明，反射，センサのばらつきといった要因によって大きな歪みを示す．Fig. 2は，すべての4チャネル（Y，R，G，B）において，オリジナル画像と撮影画像の差が16を超える画素が$63\%$以上存在し，8ビット表現における少なくとも4ビットが変化していることを示している．この高レベルの歪みは，空間領域での符号化を不安定にし，最下位ビット（Least Significant Bit: LSB）[1]のような技術では，修正の大きさを超えるノイズに直面した場合に高いエラーレートとなる．
+
+このため，空間領域での符号化は堅牢性に欠けることから，本研究では周波数領域での情報符号化を探求する．符号化に最適な領域を決定するため，オリジナル画像と撮影画像のDCT係数間の相関を解析する．
+
+Fig. 4aは，サンプル画像ブロックをDCT係数行列に変換した例であり，これを低周波，低中周波，中高周波，高周波の4つの周波数帯に分割している．同一位置の画像ブロックについてオリジナルと撮影後の画像間でのPearson相関係数を計算した結果をFig. 4に示す．低周波係数は最も高い相関を示し，ノイズに対して最も頑健であることがわかる．低中周波および中高周波は中程度の相関を示し，高周波係数は大きく歪み，信頼できる符号化には不適である．
+
+伝送信頼性の観点では，低周波係数が符号化に理想的である．しかし，低周波や低中周波係数を修正すると顕著な視覚的歪みを導入してしまうため，知覚不能な符号化には不適である．そこで，本研究では，中高周波係数にデータを符号化することで，信頼性と知覚不能性のバランスを取る．
+さらに，符号化強度を複数の係数に分散させることで，堅牢性と不可視性の両方を高める．
+
+既存手法[5], [7]は，特定の中周波係数2つの相対的な大きさを変更するか，固定テンプレートを導入することで2値値を表現しているが，これらは視覚コンテンツ内に顕著で固定的なパターンを生じる．また，復号精度は修正対象となる係数の忠実度に強く依存し，スクリーン・カメラノイズに対して脆弱で高い誤り率を引き起こす．
+
+これに対して本研究の方式は，修正強度を複数の中高周波係数に適応的に分散する．これにより，オリジナル画像のテクスチャにより適合し，コンテンツへの視覚的影響を最小化する．さらに，修正を複数の係数に分散することで，位置特定の誤差や手ぶれといった要因による小さな歪みが全体の復号精度に大きな影響を与えないようにできる．この戦略は，知覚不能性を維持しつつBERを大幅に低減する．
+
+\textbf{観察2.} スクリーン・カメラ通信におけるノイズは，環境干渉によって誘発され，空間的連続性を示す．すなわち，隣接ブロック間のノイズ変動は急激ではなく緩やかである．
+
+スクリーン・カメラノイズは明るさ，画素値，色，モアレパターンといった変動を導入するが，これらはしばしば空間的に連続している．単一画像の撮影条件は異なる領域間で共有されるため，隣接する画像ブロックのノイズは，空間的近接性と同様の環境要因の影響により類似する傾向がある．
+
+この類似性を定量化するために，画像ブロック$i$に対するスクリーン・カメラノイズ$N_i$を以下で定義する．これは，キャプチャ前後の中高周波DCT係数のL2ノルム差である：
+%
+\begin{equation*} \mathbf{N}_{i}=\left\vert\mathbf{F}_{i}^{\text{mh}, \text{cap}}\right\vert_{2}-\left\vert\mathbf{F}_{i}^{\text{mh}, \text{ori}}\right\vert_{2}, \tag{2}\end{equation*}
+%
+ここで，$F^{\text{mh,cap}}_i$ と $F^{\text{mh,ori}}_i$ はそれぞれキャプチャ後およびキャプチャ前のブロック$i$の中高周波DCT係数を表す．
+
+次に，隣接ブロック$j$と$i$間のノイズ差を以下で計算する：
+%
+\begin{equation*} \Delta \mathbf{N}_{i, j}=\mathbf{N}_{j}-\mathbf{N}_{i}. \tag{3}\end{equation*}
+%
+このとき，$\Delta N_{i,j}$は平均0，分散$\sigma^2$の正規分布としてモデル化できる：
+%
+\begin{equation*} \Delta \mathbf{N}_{i, j} \sim \mathcal{N}\left(0, \sigma^{2}\right). \tag{4}\end{equation*}
+
+ブロックサイズを36×36画素とした場合の$\Delta N_{i,j}$の分布を解析したところ，Fig. 3に示すように，$\mathcal{N}(0,134.44^2)$に従うことが確認された．この統計的特性は，局所的なノイズ一貫性を活用する堅牢な符号化戦略の設計基盤を提供する．
+
+\subsection{スクリーンカメラ雑音に基づく修正設計}
+
+各ビットは，オリジナル画像における2つの隣接ブロック$f_i$と$f_j$（サイズ$bs \times bs$画素）の中高周波DCT係数を修正することで符号化する．それぞれのブロックの中高周波DCT係数のL2ノルムを$\lVert F^{\text{mh,ori}}_i \rVert_2$，$\lVert F^{\text{mh,ori}}_j \rVert_2$とする．これらを$M_i$，$M_j$で修正した後の値は，受信機において以下のようになる：
+%
+\begin{align*} & \left\vert\mathbf{F}_{i}^{\text{mh}, \text{cap}}\right\vert_{2}=\left\vert\mathbf{F}_{i}^{\text{mh}, \text{ori}}\right\vert_{2}+M_{i}+N_{i}, \tag{5}\\ & \left\vert\mathbf{F}_{j}^{\text{mh}, \text{cap}}\right\vert_{2}=\left\vert\mathbf{F}_{j}^{\text{mh}, \text{ori}}\right\vert_{2}+M_{j}+N_{j}, \tag{6}\end{align*}
+%
+ここで，$N_i$および$N_j$はスクリーン・カメラ過程において導入されるノイズを表す．
+
+0を符号化する場合，調整量$M_i$と$M_j$は，受信機において$\lVert F^{\text{mh,cap}}_i \rVert_2 \leq \lVert F^{\text{mh,cap}}_j \rVert_2$が成立するように設計される．逆に，1を符号化する場合は，$\lVert F^{\text{mh,cap}}_i \rVert_2 > \lVert F^{\text{mh,cap}}_j \rVert_2$となるように設計される．式(5)，(6)を代入すると，0および1を符号化するための条件は次のようになる：
+%
+\begin{align*} & M_{i}-M_{j} \leq \Delta\left\vert\mathbf{F}_{j}^{\text{mh}, \text{ori}}\right\vert_{2}+\Delta \mathbf{N}_{i, j},(\text{encode} 0), \tag{7}\\ & M_{i}-M_{j}>\Delta\left\vert\mathbf{F}_{j}^{\text{mh}, \text{ori}}\right\vert_{2}+\Delta \mathbf{N}_{i, j},(\text{encode} 1), \tag{8}\end{align*}
+%
+ここで，$\Delta N_{i,j} = N_j - N_i$は2つのブロック間のノイズ差を表し，
+$\Delta \lVert F^{\text{mh,ori}}_{i,j} \rVert_2 = \lVert F^{\text{mh,ori}}_j \rVert_2 - \lVert F^{\text{mh,ori}}_i \rVert_2$ はオリジナル画像によって決まる固定値である．
+
+観察2より，$\Delta N_{i,j}$は平均0，分散$\sigma^2$の正規分布に従う：$\Delta N_{i,j} \sim \mathcal{N}(0, \sigma^2)$．正規分布における信頼区間の性質に従い，$\Delta N_{i,j}$の値は確率$P$で区間$[-\alpha\sigma, \alpha\sigma]$に収まる．
+
+したがって，もし$M_i - M_j \leq \Delta \lVert F^{\text{mh,ori}}_{i,j} \rVert_2 - \alpha\sigma$であれば，
+%
+\begin{equation*} \operatorname{Pr}\left[\left\vert\mathbf{F}_{i}^{\text{mh}, \text{cap}}\right\vert_{2} \leq\left\vert\mathbf{F}_{j}^{\text{mh}, \text{cap}}\right\vert_{2}\right] \geq \frac{1}{2}+\frac{P}{2}. \tag{9}\end{equation*}
+%
+もし$M_i - M_j > \Delta \lVert F^{\text{mh,ori}}_{i,j} \rVert_2 + \alpha\sigma$であれば，
+%
+\begin{equation*} \operatorname{Pr}\left[\left\vert\mathbf{F}_{i}^{\text{mh}, \text{cap}}\right\vert_{2}>\left\vert\mathbf{F}_{j}^{\text{mh}, \text{cap}}\right\vert_{2}\right] \geq \frac{1}{2}+\frac{P}{2}. \tag{10}\end{equation*}
+
+式(9)，(10)は，受信機において$\lVert F^{\text{mh,cap}}_i \rVert_2$と$\lVert F^{\text{mh,cap}}_j \rVert_2$の相対的な関係が高い信頼性で保持されるように$M_i$と$M_j$を設計するための理論的指針を提供する．例えば，$\alpha = 2$と設定した場合，正規分布に基づき$P = 94.45\%$が得られる．このとき，式(9)，(10)を満たすように$M_i - M_j$を設計すれば，理論上の復号精度は$1/2 + P/2 = 97.725\%$以上となる．
+
+\section{設計}
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
