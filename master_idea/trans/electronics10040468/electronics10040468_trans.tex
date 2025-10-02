@@ -1,0 +1,153 @@
+\documentclass[a4j,10pt]{jarticle}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{siunitx}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[deluxe]{otf}
+\usepackage{fancyhdr}
+\usepackage[dvipdfmx, colorlinks=false, pdfborder={0 0 0}, bookmarks=true, bookmarksnumbered=true]{hyperref}
+\usepackage{pxjahyper} % 日本語しおり対応
+\usepackage[top=20truemm,bottom=20truemm,left=20truemm,right=20truemm]{geometry}
+\usepackage{titlesec}
+\usepackage{hanging}
+\usepackage{calc}
+\usepackage{appendix}
+\usepackage{caption}
+
+% ソースコードを載せる場合はコメントアウト
+% jlisting.styファイル必要
+% \usepackage{listings,jlisting}
+% \lstset{
+%     basicstyle=\ttfamily,
+%     breaklines=true, % 自動改行を有効にする
+%     columns=fullflexible,
+%     xleftmargin=46pt
+% }
+% \renewcommand{\lstlistingname}{ソースコード}
+
+
+% ==============================
+\newcommand{\fixedwidthsection}[1]{\makebox[1em][r]{#1}}
+\newcommand{\fixedwidthsubsection}[1]{\makebox[1em][r]{#1}}
+
+\titleformat{\section}{\normalsize\bfseries}{\fixedwidthsection{\Roman{section}.}}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\fixedwidthsubsection{\Alph{subsection}.}}{.5em}{}
+
+\makeatletter
+% section(番号の後.入れる，文字サイズをnormalsizeに変更)
+\renewcommand\thesection{\arabic{section}.}
+\renewcommand\thesubsection{\thesection\alph{subsection}.}
+\renewcommand\thesubsubsection{\thesubsection\arabic{subsubsection}.}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}
+  {2.3ex \@plus.2ex}
+  {\normalfont\normalsize\bfseries}} 
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+% maketitle(文字サイズlargeに変更)
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\large \@title \par} %
+    \vskip 1em
+    {\normalsize
+      \lineskip .5em
+      \begin{tabular}[t]{c}
+        \@author
+      \end{tabular}\par}%
+    \vskip 1em
+    {\normalsize \@date}%
+  \end{center}%
+}
+\makeatother
+
+% ページスタイルをfancyに設定
+\pagestyle{fancy}
+\fancyhf{} % ヘッダーとフッターをクリア
+ 
+% ヘッダ，フッダの設定
+\fancyhead[R]{\fontsize{10}{12}\selectfont \textbf{\japanesetitle}}
+\fancyfoot[C]{\thepage}
+
+% ぶら下げインデント
+\newcommand{\hang}[1]{
+    \setlength{\labelwidth}{\widthof{\textbf{#1 }}}
+    \hangindent=\labelwidth
+    \hangafter=1
+    \noindent\textbf{#1}
+}
+% ==============================
+\graphicspath{{./pdf/}}
+
+\newcommand{\englishtitle}{Spectral Domain-Based Data-Embedding Mechanisms for Display-to-Camera Communication}
+\newcommand{\japanesetitle}{ディスプレイカメラ通信のためのスペクトル領域に基づくデータ埋め込み機構}
+\title{\englishtitle \\ \japanesetitle}
+
+\author{LD.\,Tamang and BW.\,Kim}
+\date{}
+
+% ==============================
+
+\setcounter{section}{-1}	% アブスト用に0から開始
+
+\begin{document}
+\maketitle
+
+\hspace{10cm}
+\begin{tabular}{ll}
+	日付   & \the\year.\the\month.\the\day \\
+	学籍番号 & 2481018                       \\
+	名前   & 関本 大介                         \\
+\end{tabular}
+\vspace{1cm}
+
+\def\baselinestretch{0.1}
+\normalsize
+
+\section{Abstract}
+
+近年，デジタルディスプレイとカメラは，光学式カメラ通信（OCC: Optical Camera Communication）技術と組み合わせて，新たなデータ送受信装置として広く用いられている．本論文では，市販のデジタルディスプレイが情報を送信し，既製のスマートフォンカメラがこれを受信するというディスプレイ-カメラ（D2C: Display-to-Camera）通信システムにおいて，周波数に基づく3種類のデータ埋め込み機構を提示する．スペクトル埋め込みのために，離散コサイン変換（DCT: Discrete Cosine Transform）画像から得られたサブバンド係数および3つの埋め込み機構におけるあらかじめ定められた埋め込み係数を使用する．これにより，A/D変換およびD/A変換，回転，拡大縮小，および平行移動（RST: Rotation, Scaling, and Translation）効果といった無線光チャネルにおいて誘発される様々な雑音からデータを復元することが可能となる一方で，画像品質は通常の人間の視覚において問題のない水準に保たれる．我々は，複数の性能指標を用いて広範なシミュレーションおよび実環境でのD2C実験を行った．実験結果の分析を通じて，提案手法は，達成可能データレート（ADR: Achievable Data Rate），ピーク信号対雑音比（PSNR: Peak Signal-to-Noise Ratio），およびビット誤り率（BER: Bit Error Rate）の観点から，D2Cシステムにおける有望な候補となり得ることが示された．
+
+\section{序論}
+
+近年，発光ダイオード（LED: Light-Emitting Diode）の利用増加により，光源およびイメージセンサを備えた2つの装置間におけるリアルタイム無線通信の研究が促進されている．光学式カメラ通信（OCC: Optical Camera Communication）［1–3］は，カメラのイメージセンサを用いて光信号を受信する方式であり，入射光を空間領域および色領域に分離するという独自の特性により，可視光通信（VLC: Visible Light Communication）［4–6］分野において重要な意義を獲得している．このような潮流は，OCCの帯域幅要件および設置コストが無線周波数（RF: Radio Frequency）通信システムよりも低いという点から，従来のRF通信を代替する潜在的応用として研究者および産業界の関心を集めている．
+
+ディスプレイ-カメラ（D2C: Display-to-Camera）通信はOCCの一分類であり，情報は電子ディスプレイからカメラを備えた受信機に送信される．各ディスプレイ画素は送信アンテナとして機能し，カメラのイメージセンサは送信された情報を復元するために数百万個の画素を取得する．マルチメディアおよびユビキタスコンピューティングの利用が拡大する中，D2C技術は，視線が通る（LOS: Line-of-Sight）環境において各種情報をシームレスに伝送する手段として機能し得る．D2Cシステムにおいては，埋め込まれるデータ量はディスプレイのサイズに依存せず，また挿入されたデータはユーザの視覚的体験に影響を与えてはならない．さらに，情報が雑音を含む無線光チャネルを通じて送信される場合でも，受信機側でのデータ復元問題に対応する必要がある．これらの要件を満たすD2Cシステムは，すべてのデバイス-アクセスネットワークにおけるRFベース通信の補完あるいは代替手段として，第6世代（6G）通信にとって有望な候補である．
+
+既存のD2C手法［7–10］は，主に画像の空間領域におけるデータ埋め込みを考慮していた．文献［7］では，画像画素の透過度変化にデータを埋め込むためにアルファチャンネルが用いられ，画素のRGB値は変更されなかった．INFRAME［8］システムでは，装置間および人間の視覚の両方に対応した「デュアルモード全画面通信」が可能となっていた．ここでは，画素の輝度レベルに関して相補的な2つのフレームを用いる補完フレームの概念を利用して，ディスプレイユニットの全フレームへのデータ多重化が実現された．同様に，DisCoシステム［9］では，デジタルディスプレイの輝度を非常に高い周波数で時間的に変調することによりデータが送信された．ローリングシャッターカメラを用いて，時間的に変調された入射光を空間的なフリッカーパターンに変換することにより，送信メッセージが取得された．SoftLightシステム［10］では，異なる状況に適応するデータ伝送速度の自動調整を実現するチャネル符号化手法が用いられ，拡張色変調の活用法および低計算複雑度なレートレス伝送のビットレベル符号化に関する提案がなされた．QRコード（Quick Response Code）［11］や二次元（2D）カラーバーコード［12,13］もまた，データ埋め込みにバーコードを用いるD2C技術として考えられている．COBRAシステム［12］では，特別に設計された2Dカラーバーコードを用いてデータを符号化し，小型スクリーンと低速カメラ間でのストリーミングを実現した．コードブロックのサイズおよびレイアウトは，モバイル環境における撮影時の画像のぼやけに対応できるように設計されており，リアルタイムでの復号および画像処理が可能であった．同様に，Rainbarシステム［13］では，高容量のバーコードレイアウトにより，柔軟なフレーム同期と正確なコード抽出が実現されている．ここでは，システムの頑健性を高めるために，「プログレッシブコードロケータ検出」と色認識が導入された．
+
+一般に，空間領域での埋め込みは，無線光チャネルにおいて発生する様々な状況に対して脆弱である．画像の空間成分は画素の輝度によって記述されるが，これは周囲の照明やチャネル内に存在する雑音により著しく影響を受ける．この雑音は画像画素の色の強度を変化させる．画素強度の変動は埋め込まれたデータに深刻な影響を及ぼすため，埋め込みは知覚的に重要な画像成分に対して明示的に行う必要がある．画像がスペクトル領域に変換されると，その周波数係数は画像に関する重要な情報を提供する．これらの係数は，空間領域における画素値の変化率（すなわち，エッジや滑らかな領域）を決定する．したがって，画像画素の直接操作ではなく，すべての利用可能な周波数係数に対して頑健な係数にデータを埋め込むことが望ましい．この方法では，データは多数の周波数係数に分散される．単一係数に関連するデータエネルギーは小さくなり，空間領域では容易に検出されなくなる．このことにより，データは無線光チャネルを通じて送信される際の雑音に対してより耐性を持つようになる．この状況は，スプレッドスペクトラム通信と類似しており，狭帯域信号が広帯域にわたって送信されると，任意の単一周波数における信号エネルギーは検出不可能となるという原理に対応する．したがって，周波数に基づく埋め込みは，D2Cリンクにおいてデータを画像に頑健に埋め込むための魅力的な手法である．
+データ埋め込みのために，フーリエ変換，ウェーブレット変換，およびコサイン変換といった様々な種類の周波数変換が検討される．データを埋め込んだ画像の視覚的品質の維持が重要であるため，視覚的内容に影響を与えることなくデータ埋め込みを行うためには，適切な周波数係数を選択する必要がある．この問題は，ウォーターマーキングやステガノグラフィーの文脈で以前に研究されている［14–16］．文献［14］では，離散ウェーブレット変換（DWT: Discrete Wavelet Transform）と特異値分解（SVD: Singular Value Decomposition）を組み合わせ，HLおよびLHサブバンドのDC係数にデータを埋め込む頑健なハイブリッドウォーターマーキングアルゴリズムが提示された．同様に［15］では，ウォーターマーキングの計算性能を向上させるため，高速離散コサイン変換（FDCT: Fast-Discrete Cosine Transform）アルゴリズムが用いられた．また，Coxら［16］は，音声ファイルやビデオクリップといったマルチメディアデータにも一般化可能な画像ウォーターマーキングのための安全なアルゴリズムを提示した．デジタルウォーターマーキングの埋め込み原理は，D2Cの周波数に基づくデータ埋め込みと同一である．しかし，従来のウォーターマーキングでは，通信性能の信頼性に大きく影響する無線光チャネルの影響が考慮されていなかった．
+
+先行研究［17–19］では，画像の周波数領域にデータを埋め込むための様々な手法が検討されており，ディスプレイとカメラがそれぞれ送信機と受信機として機能していた．文献［17］では，無線直交周波数分割多重（OFDM: Orthogonal Frequency Division Multiplexing）変調を利用して，離散フーリエ変換（DFT: Discrete Fourier Transform）係数にデータを埋め込んでいた．ここでは，送信画像の透視歪みがD2Cシステムの性能に与える影響が，各種視覚変換パラメータの下で評価された．同様に，Mushuら［18,19］は，並列伝送型の可視光通信（VLC）システムを用いて，画像の特定の周波数領域にデータを埋め込む方法を検討した．ここでは，DWTおよび離散コサイン変換（DCT）［20］を含む代表的な変換手法が評価された．しかし，これらの研究では，スペクトル領域画像において特定の埋め込み係数を活用してどのように異なる種類の符号化が可能かという点については検討されていない．また，周波数係数の選択方法，送信距離$D$，撮影角度AOC（Angle of Capture），および無線光チャネルがD2C性能に与える影響についても調査されていない．特に，これらの手法がテスト環境の変化に対してどのように一般化されるかという点は考察されていなかった．
+
+本論文では，D2Cシステムにおける様々なDCTベースのデータ埋め込み方式を検討する．従来のスペクトルデータ埋め込み手法が無線伝送チャネルの影響を考慮していなかったのに対し，本研究では画像のDCT係数を用いて複数のデータ埋め込み機構を導出する．我々は，光無線チャネルの特性を考慮し，電子スクリーンに表示され，受信側のカメラによって撮影される画像の頑健なスペクトル係数にデータを埋め込む．受信側のデコーダは，撮影された画像に対して幾何補正を行い，その後DCTを用いてキャプチャ画像の周波数係数から埋め込まれたデータを抽出する．提案手法の実装を考慮し，複数のパラメータに基づいて光無線チャネルがD2C通信性能に与える影響を様々な実験によって評価した．ソフトウェアシミュレーションおよび複数の実環境実験を用いて，提案するデータ埋め込み方式の性能を，ピーク信号対雑音比（PSNR），ビット誤り率（BER），および達成可能データレート（ADR）の観点から比較・分析した．我々の研究は，D2Cリンクを通じたデータの埋め込みおよび抽出が成功し，表示装置の視覚的品質を大きく損なうことなく，頑健なデータ通信が可能であることを示す．
+本研究の主な貢献は以下の通りである：
+\begin{itemize}
+	\item 3種類のスペクトルデータ埋め込み機構を提示し，実環境における性能を分析した．
+	\item 受信カメラの撮影方向に応じたシステム性能に対する無線光チャネルの影響を評価した．
+	\item DCT画像の中間周波数（MF: Mid-Frequency）領域内の様々な位置にデータを埋め込むことによるシステム性能を評価した．
+\end{itemize}
+
+本論文の残りの構成は以下の通りである．第2章では，D2Cアーキテクチャの詳細な説明を行い，特に周波数係数の選択，符号化および復号に重点を置きつつ，各種DCTベースのデータ埋め込み機構について議論する．続く第3章では，シミュレーションおよび実環境実験の両方に基づく提案モデルの性能分析および評価を提示する．最後に，第4章において結論を述べる．
+
+\section{ディスプレイカメラ通信システム}
+
+基本的なD2Cシステムは、送信側に電子ディスプレイを、受信側に市販のカメラを含みます。光無線チャネルが、これら2つのデバイス間で情報を送信するための媒体として機能します。図1は、提案されたD2Cモデルの概略ブロック図を示しています。まず、入力データベクトル$\mathbf{\mathrm{b}}$は、チャネル符号化およびビットマッピングを通じてシンボル$\mathbf{\mathrm{S}}$に変換されます。同時に、入力画像$\mathbf{\mathrm{I}}$はDCT（離散コサイン変換）にかけられ、その周波数係数が得られます。続いて、DCT画像$\mathbf{\mathrm{I_F}}$から係数ベクトル$\mathbf{X_F}$が選択されます。ここで$\mathbf{\mathrm{X_F}}$は、埋め込みに適した周波数係数を含んでいます。データは、3つの異なるメカニズムのうちの1つを用いて係数ベクトルに符号化されます：M1（加算型）、M2（乗算型）、またはM3（指数型）です。データの埋め込みが完了した後、埋め込まれた係数ベクトル$\mathbf{\mathrm{X_E}}$とその他の周波数係数は、逆離散コサイン変換（IDCT）によって同時に空間領域へと戻され、データ埋め込み画像$\mathbf{\mathrm{I_E}}$ が得られます。IEの画像品質は、追加データの挿入にもかかわらず保持されるため、$\mathbf{\mathrm{I_E}}$と参照画像 $\mathbf{\mathrm{I_{ref}}}$との視覚的な違いは無視できる程度です。その後、$\mathbf{\mathrm{I_E}}$ と参照画像 $\mathbf{\mathrm{I_{ref}}}$は、図2に示されるように電子スクリーンを介して順次送信されます。これらの画像フレーム列は、スクリーン上に人間の目にとって視覚的なコンテンツとして表示されます。人間の視覚システムは40～50 Hzの時間分解能を持ち、それを超えるちらつきは知覚されません。これを考慮すると、ディスプレイの送信レート$\mathbf{\mathrm{R_D}}$ は、人間の視覚の時間分解能の最大閾値より高くなければなりません。したがって、画像フレームは目に見えるアーティファクトやちらつきなしに、ディスプレイを通じて順次送信されます。なお、$\mathbf{\mathrm{I_E}}$ に併せて配置された $\mathbf{\mathrm{I_{ref}}}$を送信する目的は、受信側での復号を支援することにあります。参照画像の周波数係数は、受信されたデータ埋め込み画像の周波数係数から埋め込まれたデータを抽出するために使用されます。
+
+受信側では、ローリングシャッターカメラが、ノイズの多い光無線チャネルを通過したディスプレイ画素の輝度を撮影します。ローリングシャッター効果により、カメラのキャプチャレート$\mathbf{R_\mathrm{C}}$ よりもディスプレイの送信レート $\mathbf{\mathrm{R_D}}$が速い場合、カメラは送信されたすべての画像フレームを撮影することができません【8】。したがって、フレーム同期は、送信された画像フレームを少なくとも2回撮影することで達成されます。すなわち、$\mathbf{\mathrm{R_D}} \geq \frac{1}{2} \mathbf{\mathrm{R_C}}$です。これにより、カメラは表示されたすべてのフレームを取りこぼすことなく撮影でき、復号処理が容易になります。チャネル内のノイズは画像の画素輝度に影響を与え、これは元のものと著しく異なります。撮影された画像 $\mathbf{\mathrm{\hat{I}_E}}$および $\mathbf{\mathrm{\hat{I}_{ref}}}$は、ある程度の幾何学的歪みを受けており、回転・拡大縮小・並進（RST）などの他の歪みにも影響を受けやすいです。したがって、画像の歪みを補正するために幾何補正技術が用いられます。データは画像の周波数係数に存在するため、補正された画像 $\mathbf{\mathrm{\hat{I}_{G(E)}}}$および$\mathbf{\mathrm{\hat{I}_{G(ref)}}}$ に対してDCTが適用されます。次に、周波数領域画像 $\mathbf{\mathrm{\hat{I}_F}}$および $\mathbf{\mathrm{\hat{I}_{F(ref)}}}$から、それぞれ係数ベクトル $\mathbf{\mathrm{\hat{X}_F}}$および $\mathbf{\mathrm{\hat{X}_{F(ref)}}}$ が抽出され、データの復号に使用されます。参照画像の周波数係数は、データが埋め込まれた画像の周波数係数から単純に差し引かれます。この方法により、データはシンボル$\mathbf{\mathrm{S}}$の形で抽出され、デマッピングおよびチャネル復号を通じて、出力メッセージはバイナリデータベクトル$\mathbf{\mathrm{\hat{b}}}$の形で得られます。
+
+\section{結果}
+
+
+\section{結論}
+\end{document}
