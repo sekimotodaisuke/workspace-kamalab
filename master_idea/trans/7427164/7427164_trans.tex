@@ -1,0 +1,131 @@
+\documentclass[a4j,10pt]{jarticle}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{siunitx}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[deluxe]{otf}
+\usepackage{fancyhdr}
+\usepackage[dvipdfmx, colorlinks=false, pdfborder={0 0 0}, bookmarks=true, bookmarksnumbered=true]{hyperref}
+\usepackage{pxjahyper} % 日本語しおり対応
+\usepackage[top=20truemm,bottom=20truemm,left=20truemm,right=20truemm]{geometry}
+\usepackage{titlesec}
+\usepackage{hanging}
+\usepackage{calc}
+\usepackage{appendix}
+\usepackage{caption}
+
+% ソースコードを載せる場合はコメントアウト
+% jlisting.styファイル必要
+% \usepackage{listings,jlisting}
+% \lstset{
+%     basicstyle=\ttfamily,
+%     breaklines=true, % 自動改行を有効にする
+%     columns=fullflexible,
+%     xleftmargin=46pt
+% }
+% \renewcommand{\lstlistingname}{ソースコード}
+
+
+% ==============================
+\newcommand{\fixedwidthsection}[1]{\makebox[1em][r]{#1}}
+\newcommand{\fixedwidthsubsection}[1]{\makebox[1em][r]{#1}}
+
+\titleformat{\section}{\normalsize\bfseries}{\fixedwidthsection{\Roman{section}.}}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\fixedwidthsubsection{\Alph{subsection}.}}{.5em}{}
+
+\makeatletter
+% section(番号の後.入れる，文字サイズをnormalsizeに変更)
+\renewcommand\thesection{\arabic{section}.}
+\renewcommand\thesubsection{\thesection\alph{subsection}.}
+\renewcommand\thesubsubsection{\thesubsection\arabic{subsubsection}.}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}
+  {2.3ex \@plus.2ex}
+  {\normalfont\normalsize\bfseries}} 
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+% maketitle(文字サイズlargeに変更)
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\large \@title \par} %
+    \vskip 1em
+    {\normalsize
+      \lineskip .5em
+      \begin{tabular}[t]{c}
+        \@author
+      \end{tabular}\par}%
+    \vskip 1em
+    {\normalsize \@date}%
+  \end{center}%
+}
+\makeatother
+
+% ページスタイルをfancyに設定
+\pagestyle{fancy}
+\fancyhf{} % ヘッダーとフッターをクリア
+ 
+% ヘッダ，フッダの設定
+\fancyhead[R]{\fontsize{10}{12}\selectfont \textbf{\japanesetitle}}
+\fancyfoot[C]{\thepage}
+
+% ぶら下げインデント
+\newcommand{\hang}[1]{
+    \setlength{\labelwidth}{\widthof{\textbf{#1 }}}
+    \hangindent=\labelwidth
+    \hangafter=1
+    \noindent\textbf{#1}
+}
+% ==============================
+\graphicspath{{./pdf/}}
+
+\newcommand{\englishtitle}{Optical camera communications based invisible watermarking technique}
+\newcommand{\japanesetitle}{OCCに基づく不可視電子透かし技術}
+\title{\englishtitle \\ \japanesetitle}
+
+\author{N.\,-T.\,Le, T.\,Le and Y.\,M.\,Jang}
+\date{}
+
+% ==============================
+
+\setcounter{section}{-1}	% アブスト用に0から開始
+
+\begin{document}
+\maketitle
+
+\hspace{10cm}
+\begin{tabular}{ll}
+	日付   & \the\year.\the\month.\the\day \\
+	学籍番号 & 2481018                       \\
+	名前   & 関本 大介                         \\
+\end{tabular}
+\vspace{1cm}
+
+\def\baselinestretch{0.1}
+\normalsize
+
+\section{Abstract}
+電子透かし（Watermarking）は，デジタルメディアにおける著作権保護および安全性認証のための周知の解決策である．しかしながら，通信においては，これはカメラの発展に起因して生じた新たな課題である．本論文において，我々は光学カメラ通信（OCC: Optical Camera Communication）における不可視電子透かし方式の可能性に取り組む．画像の不可視要素を変更することにより，我々は通信のためのデジタルデータを埋め込む．
+
+\section{序論}
+コンピュータネットワーク技術およびマルチメディア技術，特に記憶装置の急速な発展に伴い，多くのマルチメディア作品がデジタル化を通じて保存および伝送されている．この問題に対しては，著作権保護およびデータ認証が重要な検討事項である．パスワード保護技術は，セキュリティ問題における伝統的な著作権保護手段である．しかしながら，それは一部のデジタルサービスにおいては十分な機能を発揮できない．この制限に対する拡張的な課題として，デジタル署名，デジタル指紋，デジタル電子透かしが存在する[1][2]．
+
+一般に，デジタル電子透かしは，可視電子透かしと不可視電子透かしの2種類に分類される．これらの電子透かし方式は，主に著作権保護およびデータ認証という2つの目的のために設計されている．本稿では，我々は通信のために電子透かしの概念を適用する．これはまた，可視光通信（VLC: Visible Light Communication）としても検討されている．本論文は以下のような構成となっている．光学カメラ通信のための不可視電子透かし技術を第2章で示す．続いて，第3章では，提案システムの実験的実装性能を示す．提案方式に関する考察は第4章において述べる．
+
+\section{理論}
+
+
+\section{結果}
+
+
+\section{結論}
+\end{document}

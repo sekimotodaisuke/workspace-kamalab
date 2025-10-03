@@ -1,4 +1,4 @@
-# 日本語タイトル
+# ディスプレイカメラ通信のためのスペクトル領域に基づくデータ埋め込み機構
 
 **Spectral Domain-Based Data-Embedding Mechanisms for Display-to-Camera Communication**
 
