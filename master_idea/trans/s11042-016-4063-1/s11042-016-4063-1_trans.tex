@@ -1,0 +1,130 @@
+\documentclass[a4j,10pt]{jarticle}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{siunitx}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[deluxe]{otf}
+\usepackage{fancyhdr}
+\usepackage[dvipdfmx, colorlinks=false, pdfborder={0 0 0}, bookmarks=true, bookmarksnumbered=true]{hyperref}
+\usepackage{pxjahyper} % 日本語しおり対応
+\usepackage[top=20truemm,bottom=20truemm,left=20truemm,right=20truemm]{geometry}
+\usepackage{titlesec}
+\usepackage{hanging}
+\usepackage{calc}
+\usepackage{appendix}
+\usepackage{caption}
+
+% ソースコードを載せる場合はコメントアウト
+% jlisting.styファイル必要
+% \usepackage{listings,jlisting}
+% \lstset{
+%     basicstyle=\ttfamily,
+%     breaklines=true, % 自動改行を有効にする
+%     columns=fullflexible,
+%     xleftmargin=46pt
+% }
+% \renewcommand{\lstlistingname}{ソースコード}
+
+
+% ==============================
+\newcommand{\fixedwidthsection}[1]{\makebox[1em][r]{#1}}
+\newcommand{\fixedwidthsubsection}[1]{\makebox[1em][r]{#1}}
+
+\titleformat{\section}{\normalsize\bfseries}{\fixedwidthsection{\Roman{section}.}}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\fixedwidthsubsection{\Alph{subsection}.}}{.5em}{}
+
+\makeatletter
+% section(番号の後.入れる，文字サイズをnormalsizeに変更)
+\renewcommand\thesection{\arabic{section}.}
+\renewcommand\thesubsection{\thesection\alph{subsection}.}
+\renewcommand\thesubsubsection{\thesubsection\arabic{subsubsection}.}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}
+  {2.3ex \@plus.2ex}
+  {\normalfont\normalsize\bfseries}} 
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+% maketitle(文字サイズlargeに変更)
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\large \@title \par} %
+    \vskip 1em
+    {\normalsize
+      \lineskip .5em
+      \begin{tabular}[t]{c}
+        \@author
+      \end{tabular}\par}%
+    \vskip 1em
+    {\normalsize \@date}%
+  \end{center}%
+}
+\makeatother
+
+% ページスタイルをfancyに設定
+\pagestyle{fancy}
+\fancyhf{} % ヘッダーとフッターをクリア
+ 
+% ヘッダ，フッダの設定
+\fancyhead[R]{\fontsize{10}{12}\selectfont \textbf{\japanesetitle}}
+\fancyfoot[C]{\thepage}
+
+% ぶら下げインデント
+\newcommand{\hang}[1]{
+    \setlength{\labelwidth}{\widthof{\textbf{#1 }}}
+    \hangindent=\labelwidth
+    \hangafter=1
+    \noindent\textbf{#1}
+}
+% ==============================
+\graphicspath{{./pdf/}}
+
+\newcommand{\englishtitle}{A new region aware invisible robust blind watermarking approach}
+\newcommand{\japanesetitle}{新たな領域認識型不可視堅牢なブラインド透かし埋め込み手法}
+\title{\englishtitle \\ \japanesetitle}
+
+\author{U.\,Albalawi, S.\,P.\,Mohanty and E.\,Kougianos }
+\date{}
+
+% ==============================
+
+\setcounter{section}{-1}	% アブスト用に0から開始
+
+\begin{document}
+\maketitle
+
+\hspace{10cm}
+\begin{tabular}{ll}
+	日付   & \the\year.\the\month.\the\day \\
+	学籍番号 & 2481018                       \\
+	名前   & 関本 大介                         \\
+\end{tabular}
+\vspace{1cm}
+
+\def\baselinestretch{0.1}
+\normalsize
+
+\section{Abstract}
+
+マルチメディア革命は社会に強い影響を与えている．デジタル情報へのインターネットアクセスの爆発的な増加は，新たな機会と課題を生み出した．デジタル領域における情報の編集および複製の容易さは，コンテンツ提供者にとって著作権保護の懸念を引き起こしている．著作権を保護し，不正な複製を抑止するために，デジタルメディア内に副次データを埋め込む様々な手法が研究されてきた．デジタル情報に対して所望の保護水準を達成するために，デジタル透かし（Digital Watermarking）は実行可能な解決策である．本論文では，新しい不可視透かし手法を提案する．すなわち，離散コサイン変換（DCT: Discrete Cosine Transform）領域に基づく透かし埋め込みおよびブラインド抽出アルゴリズムであり，カラー画像の著作権保護を目的とするものである．提案アルゴリズムは，ロバスト性，計算負荷，および画像品質の観点から最適化されている．提案する透かし手法のロバスト性およびセキュリティは，様々なベンチマークによって評価され，さらに離散ウェーブレット変換（DWT: Discrete Wavelet Transform）手法との比較によって，デジタル攻撃に対する耐性が実証された．提案アルゴリズムにおいて攻撃を受けていない条件下で得られたピーク信号対雑音比（PSNR: Peak Signal to Noise Ratio）の値は41.81 dBを上回り，既存のほとんどの透かしアルゴリズムより高い値を示した．また，検出器の応答結果からも，提案アルゴリズムが既存のほとんどのアルゴリズムより優れたセキュリティ性能を有することが示された．さらに，提案アルゴリズムのハードウェア実装用アーキテクチャも提示され，その結果，PSNR値が44.37 dBであることが示された．これは，本論文で提示するアルゴリズムが，画像適応透かし埋め込み，画像適応透かし生成，ゼロツリーウェーブレット，および9/7双直交ウェーブレットリフティングなどの既存手法よりも効果的であることを検証するものである．
+
+\section{序論}
+
+
+\section{理論}
+
+
+\section{結果}
+
+
+\section{結論}
+\end{document}
