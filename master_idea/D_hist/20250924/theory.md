@@ -40,7 +40,7 @@
         $$(i-1)b < x_k \leq ib$$
         $$(j-1)b < y_k \leq jb$$
     - 背景画像に埋め込む
-        $$T_{(x_k, y_k)} = I_{(x_k,y_k)} + a \times P_k$$
+        $$T_{(x_k, y_k)} = I_{(x_k,y_k)} + \alpha \times P_k$$
 4. ディスプレイに送信画像$T$を表示させ，送信
 
 ## 受信機
