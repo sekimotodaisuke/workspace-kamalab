@@ -1,5 +1,14 @@
 # 修士論文ネタ
 
+## 不可視イメージセンサ通信における空間シフトを用いた時間拡散
+
+- GitLab: https://git.ds0212.jp/m2thesis/thesis.git
+- [thesis](m2thesis/thesis.pdf)
+- [resume](m2thesis/resume.pdf)
+- [keynote](m2thesis/keynote.pdf)
+
+---
+
 ## Discussion history
 
 - [2025.12.02(Tue)\_不可視イメージセンサ通信における空間シフトを用いた時間拡散](D_hist/20251202/20251202.md#2025.12.02(Tue)%20_不可視イメージセンサ通信における空間シフトを用いた時間拡散)
